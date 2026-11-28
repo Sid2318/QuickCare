@@ -29,13 +29,20 @@
         <rest_variables/>
         <role_conditions/>
         <script><![CDATA[(function executeRule(current, previous) {
-    if (!previous) {
-        return;
-    }
-
     var engine = new QuickCareUtil();
-    var oldState = '' + (previous.getValue('state') || '');
     var newState = '' + (current.getValue('state') || '');
+
+    // Do not trust `previous` alone: in some execution contexts it is
+    // populated even when it should not be. Fall back to the database, which
+    // still holds the pre-update row while a before-update rule is running,
+    // so this gate can never silently disable itself.
+    var oldState = '' + ((previous && previous.getValue('state')) || '');
+    if (!oldState) {
+        var dbRow = new GlideRecord('x_snc_quickcare_request');
+        if (dbRow.get(current.getUniqueValue())) {
+            oldState = '' + (dbRow.getValue('state') || '');
+        }
+    }
 
     if (!oldState || oldState === newState) {
         return;

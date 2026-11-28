@@ -4,13 +4,13 @@
             <element>.begin_split</element>
             <position>0</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>b9ccbee7e6364073946b1fa81ebf99a2</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type>.begin_split</type>
         </sys_ui_element>
@@ -18,13 +18,13 @@
             <element>number</element>
             <position>1</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>1261e9535ec441ecb57efcc7a904a36f</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -32,13 +32,13 @@
             <element>patient</element>
             <position>2</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>156afd3b509444a2992741a24cca26fd</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -46,13 +46,13 @@
             <element>request</element>
             <position>3</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>563c924abf064b9786d148cfb4006d6b</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -60,13 +60,13 @@
             <element>category</element>
             <position>4</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>67560ddf84a44930bd86f837e571b0c6</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -74,13 +74,13 @@
             <element>onset</element>
             <position>5</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>f8113e312a294cc1bd8c548451b3b1a3</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -88,13 +88,13 @@
             <element>getting_worse</element>
             <position>6</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>61899a78e8ae40199e08bcfc13bbe962</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -102,13 +102,13 @@
             <element>input_method</element>
             <position>7</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>fa185ff81942405f9ad22de1de594c63</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -116,13 +116,13 @@
             <element>first_response_at</element>
             <position>8</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>01280985f76f4199a1e840d4360e7796</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -130,13 +130,13 @@
             <element>resolved_at</element>
             <position>9</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>990d21002b734ad5a51d74fb581578a4</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -144,13 +144,13 @@
             <element>.split</element>
             <position>10</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>edcd946670164dc99bd310c57e455681</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type>.split</type>
         </sys_ui_element>
@@ -158,13 +158,13 @@
             <element>state</element>
             <position>11</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>d10c3c51a2354ed48cdf8f3fdd91760d</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -172,13 +172,13 @@
             <element>urgency</element>
             <position>12</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>5d7e9120ae16483c94cc445aa9df0d92</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -186,13 +186,13 @@
             <element>assigned_to</element>
             <position>13</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>def281b7c5c348a483668971f268420f</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -200,13 +200,13 @@
             <element>assignment_group</element>
             <position>14</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>5fd8d4d85c794a88badae6262c6f419a</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -214,13 +214,13 @@
             <element>is_urgent</element>
             <position>15</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>e6c8da9532b5459b8626b5fc8023b7f3</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -228,13 +228,13 @@
             <element>escalated</element>
             <position>16</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>82b933b97ec648ff96002c249a6ce505</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -242,13 +242,13 @@
             <element>matched_keywords</element>
             <position>17</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>48ad7c6dd11a48088e76a8b8f743fa2a</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -256,13 +256,13 @@
             <element>patient_visible_status</element>
             <position>18</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>081332f1fc994e8dba0236cb87edbe57</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -270,13 +270,13 @@
             <element>.end_split</element>
             <position>19</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>969d5c16daf14fe893187b239947ffbc</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type>.end_split</type>
         </sys_ui_element>
@@ -284,13 +284,13 @@
             <element>short_description</element>
             <position>20</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>7debd426d0684c88a41fcd59910b8d9b</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -298,13 +298,13 @@
             <element>description</element>
             <position>21</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>10aec5c8b1b1420ab95c6030e9be6f01</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -312,13 +312,13 @@
             <element>ai_summary</element>
             <position>22</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>cb0184ea64734f5da992d6b08ed4eed9</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -326,27 +326,13 @@
             <element>suggested_actions</element>
             <position>23</position>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:26:30</sys_created_on>
+            <sys_created_on>2026-11-25 08:40:40</sys_created_on>
             <sys_id>722b6851fac243618cd59fad7d50fddb</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:26:30</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>zz_probe</element>
-            <position>24</position>
-            <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 08:28:44</sys_created_on>
-            <sys_id>daacb289eb389f107932f56ccad0cd84</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
-            <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 08:28:44</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:40:40</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>

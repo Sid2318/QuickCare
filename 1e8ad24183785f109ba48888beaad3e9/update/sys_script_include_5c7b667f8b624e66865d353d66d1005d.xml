@@ -49,21 +49,6 @@ QuickCareAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         })
     },
 
-    ajaxTalkToSomeone: function () {
-        return JSON.stringify(new QuickCareActions().talkToSomeone(
-            this.getParameter('sysparm_patient'), this.getParameter('sysparm_request')))
-    },
-
-    ajaxAddNote: function () {
-        return JSON.stringify(new QuickCareActions().addNote(
-            this.getParameter('sysparm_case'), this.getParameter('sysparm_text'),
-            this.getParameter('sysparm_visible') === 'true'))
-    },
-
-    ajaxGenerateSummary: function () {
-        return JSON.stringify(new QuickCareActions().generateSummary(this.getParameter('sysparm_case')))
-    },
-
     type: 'QuickCareAjax',
 })
 ]]></script>

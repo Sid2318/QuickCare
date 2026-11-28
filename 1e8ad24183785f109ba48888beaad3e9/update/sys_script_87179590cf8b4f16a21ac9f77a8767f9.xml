@@ -41,8 +41,8 @@
     };
 
     var state = '' + (current.getValue('state') || '');
-    var isInsert = !previous;
-    var stateChanged = !isInsert && previous.getValue('state') !== current.getValue('state');
+    var isInsert = current.operation() === 'insert';
+    var stateChanged = !isInsert && !!previous && previous.getValue('state') !== current.getValue('state');
 
     if (isInsert || stateChanged) {
         if (statusMap[state]) {
@@ -85,7 +85,7 @@
 
     // Administrative routing / contact / logistics actions only.
     var refreshActions = isInsert || stateChanged;
-    if (!isInsert && !refreshActions) {
+    if (!isInsert && !refreshActions && previous) {
         refreshActions =
             previous.getValue('category') !== current.getValue('category') ||
             previous.getValue('is_urgent') !== current.getValue('is_urgent');
