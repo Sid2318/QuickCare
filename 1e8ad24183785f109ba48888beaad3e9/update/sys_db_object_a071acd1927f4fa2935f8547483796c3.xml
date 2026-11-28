@@ -16,7 +16,7 @@
         <label>Request</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_snc_quickcare_request</name>
-        <number_ref display_value="">ebab38af11cf4914a4a883fa29c723bc</number_ref>
+        <number_ref display_value="REQ">ebab38af11cf4914a4a883fa29c723bc</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

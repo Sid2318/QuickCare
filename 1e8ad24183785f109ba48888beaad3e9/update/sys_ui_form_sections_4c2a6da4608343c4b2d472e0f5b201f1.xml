@@ -10,7 +10,7 @@
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_snc_quickcare_case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">4c2a6da4608343c4b2d472e0f5b201f1</sys_ui_form>
-            <sys_ui_section display_value="">932396b0349e431f94249d8df4028489</sys_ui_section>
+            <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
             <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
         </sys_ui_form_section>

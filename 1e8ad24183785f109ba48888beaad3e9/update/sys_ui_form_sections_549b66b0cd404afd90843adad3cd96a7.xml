@@ -10,7 +10,7 @@
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_snc_quickcare_interaction" name="x_snc_quickcare_interaction" sys_domain="global" view="Default view">549b66b0cd404afd90843adad3cd96a7</sys_ui_form>
-            <sys_ui_section display_value="">96b9021a0f9e47adae39f01504dfac1c</sys_ui_section>
+            <sys_ui_section caption="Interaction" display_value="Interaction" name="x_snc_quickcare_interaction" sys_domain="global" view="Default view">96b9021a0f9e47adae39f01504dfac1c</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
             <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
         </sys_ui_form_section>

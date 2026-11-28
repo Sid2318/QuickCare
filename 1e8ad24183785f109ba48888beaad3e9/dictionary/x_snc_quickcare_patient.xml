@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="77f32784b4134f28acdeb650ab1e2c8a" label="Patient" name="x_snc_quickcare_patient" type="collection">
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="none" label="Accessibility need" max_length="30" name="accessibility_need" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="None" sequence="1" value="none"/>
+                <element inactive_on_update="false" label="Interpreter needed" sequence="5" value="interpreter"/>
+                <element inactive_on_update="false" label="Screen reader" sequence="3" value="screen_reader"/>
+                <element inactive_on_update="false" label="Large text" sequence="2" value="large_text"/>
+                <element inactive_on_update="false" label="Plain language" sequence="4" value="plain_language"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" default="en" label="Preferred language" max_length="30" name="language" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="English" sequence="1" value="en"/>
+                <element inactive_on_update="false" label="Polish" sequence="3" value="pl"/>
+                <element inactive_on_update="false" label="Ukrainian" sequence="4" value="uk"/>
+                <element inactive_on_update="false" label="Other" sequence="5" value="other"/>
+                <element inactive_on_update="false" label="Spanish" sequence="2" value="es"/>
+            </choice>
+        </element>
+        <element display="true" label="Full name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element label="Date of birth" max_length="30" name="date_of_birth" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Portal user" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" default="sms" label="How to contact me" max_length="30" name="contact_preference" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Email" sequence="2" value="email"/>
+                <element inactive_on_update="false" label="Text message" sequence="1" value="sms"/>
+                <element inactive_on_update="false" label="Phone call" sequence="3" value="phone"/>
+                <element inactive_on_update="false" label="Portal only" sequence="4" value="portal"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Consent on file" max_length="30" name="consent" type="boolean"/>
+        <index name="index">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

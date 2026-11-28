@@ -44,7 +44,8 @@
         <order>100</order>
         <push_message_only>false</push_message_only>
         <recipient_fields/>
-        <recipient_groups name="CT Safety Team">2913dab0ebf01f107932f56ccad0cd31</recipient_groups>
+        <recipient_groups>2913dab0ebf01f107932f56ccad0cd31<sys_user_group>2913dab0ebf01f107932f56ccad0cd31</sys_user_group>
+        </recipient_groups>
         <recipient_users/>
         <reply_to/>
         <send_self>true</send_self>

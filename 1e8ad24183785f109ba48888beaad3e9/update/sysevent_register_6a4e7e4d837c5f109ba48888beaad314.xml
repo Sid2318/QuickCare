@@ -5,6 +5,7 @@
         <description>Request state changed</description>
         <event_name>x_snc_quickcare.request.state_changed</event_name>
         <fired_by>Business rule</fired_by>
+        <preserve_null_parm1>false</preserve_null_parm1>
         <priority>100</priority>
         <queue/>
         <suffix/>

@@ -10,7 +10,7 @@
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_snc_quickcare_step_config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">9fdc9d0e8eaa4f9ba0733789d7699e50</sys_ui_form>
-            <sys_ui_section display_value="">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
             <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
         </sys_ui_form_section>

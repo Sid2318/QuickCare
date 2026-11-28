@@ -16,7 +16,7 @@
         <label>Interaction</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_snc_quickcare_interaction</name>
-        <number_ref display_value="">4e67723687844e41aee06cab3f3cc390</number_ref>
+        <number_ref display_value="INT">4e67723687844e41aee06cab3f3cc390</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="state" table="x_snc_quickcare_state_duration" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>state</element>
+            <name>x_snc_quickcare_state_duration</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>state</sys_name>
+            <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+            <sys_update_name>sys_choice_x_snc_quickcare_state_duration_state</sys_update_name>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Prescribed</label>
+            <language>en</language>
+            <name>x_snc_quickcare_state_duration</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>prescribed</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Insurance check</label>
+            <language>en</language>
+            <name>x_snc_quickcare_state_duration</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>insurance_check</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>We need something from you</label>
+            <language>en</language>
+            <name>x_snc_quickcare_state_duration</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>needs_info</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Approved</label>
+            <language>en</language>
+            <name>x_snc_quickcare_state_duration</name>
+            <sequence>4</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>approved</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>On its way</label>
+            <language>en</language>
+            <name>x_snc_quickcare_state_duration</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>shipped</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Delivered</label>
+            <language>en</language>
+            <name>x_snc_quickcare_state_duration</name>
+            <sequence>6</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>delivered</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>state</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Delayed</label>
+            <language>en</language>
+            <name>x_snc_quickcare_state_duration</name>
+            <sequence>7</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>delayed</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

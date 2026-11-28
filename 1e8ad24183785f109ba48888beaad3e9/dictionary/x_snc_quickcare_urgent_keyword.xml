@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="79c5eb43d3a74fe08234f516ae35a654" label="Urgent Keyword" name="x_snc_quickcare_urgent_keyword" type="collection">
+        <element display="true" label="Keyword or phrase" mandatory="true" max_length="100" name="keyword" type="string"/>
+        <element label="Notes" max_length="255" name="notes" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="true" label="Active" max_length="30" name="active" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" default="en" label="Language" max_length="30" name="language" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Polish" sequence="3" value="pl"/>
+                <element inactive_on_update="false" label="Ukrainian" sequence="4" value="uk"/>
+                <element inactive_on_update="false" label="English" sequence="1" value="en"/>
+                <element inactive_on_update="false" label="Spanish" sequence="2" value="es"/>
+            </choice>
+        </element>
+    </element>
+</database>

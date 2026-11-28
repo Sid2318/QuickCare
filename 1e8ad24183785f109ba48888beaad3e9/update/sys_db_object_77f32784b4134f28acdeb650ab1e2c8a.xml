@@ -16,7 +16,7 @@
         <label>Patient</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_snc_quickcare_patient</name>
-        <number_ref display_value="">53ac84b997a54b6ebd2a62da67242360</number_ref>
+        <number_ref display_value="PAT">53ac84b997a54b6ebd2a62da67242360</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

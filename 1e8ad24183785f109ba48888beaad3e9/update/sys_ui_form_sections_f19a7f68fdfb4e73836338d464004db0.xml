@@ -10,7 +10,7 @@
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_snc_quickcare_state_duration" name="x_snc_quickcare_state_duration" sys_domain="global" view="Default view">f19a7f68fdfb4e73836338d464004db0</sys_ui_form>
-            <sys_ui_section display_value="">d12129845803400d9c7305c5d46156e3</sys_ui_section>
+            <sys_ui_section caption="State Duration" display_value="State Duration" name="x_snc_quickcare_state_duration" sys_domain="global" view="Default view">d12129845803400d9c7305c5d46156e3</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
             <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
         </sys_ui_form_section>

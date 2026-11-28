@@ -10,7 +10,7 @@
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_snc_quickcare_urgent_keyword" name="x_snc_quickcare_urgent_keyword" sys_domain="global" view="Default view">22c1c13940074a618aef4587bd7722ce</sys_ui_form>
-            <sys_ui_section display_value="">bc18407d0dd64d69a28ef5c6bcc39386</sys_ui_section>
+            <sys_ui_section caption="Urgent Keyword" display_value="Urgent Keyword" name="x_snc_quickcare_urgent_keyword" sys_domain="global" view="Default view">bc18407d0dd64d69a28ef5c6bcc39386</sys_ui_section>
             <sys_updated_by>Xoche09</sys_updated_by>
             <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
         </sys_ui_form_section>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="553eba4d837c5f109ba48888beaad339" label="Outbox message" max_length="40" name="x_snc_quickcare_sms_outbox" type="collection">
+        <element label="Channel" max_length="20" name="channel" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Case" max_length="32" name="case" reference="x_snc_quickcare_case" type="reference"/>
+        <element label="Message" max_length="1000" name="body" type="string"/>
+        <element label="Status" max_length="20" name="status" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Request" max_length="32" name="request" reference="x_snc_quickcare_request" type="reference"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Patient" max_length="32" name="patient" reference="x_snc_quickcare_patient" type="reference"/>
+        <element label="Sent at" max_length="40" name="sent_at" type="glide_date_time"/>
+        <element label="Recipient" max_length="80" name="recipient" type="string"/>
+        <index name="index">
+            <element name="case"/>
+        </index>
+        <index name="index2">
+            <element name="patient"/>
+        </index>
+        <index name="index3">
+            <element name="request"/>
+        </index>
+    </element>
+</database>

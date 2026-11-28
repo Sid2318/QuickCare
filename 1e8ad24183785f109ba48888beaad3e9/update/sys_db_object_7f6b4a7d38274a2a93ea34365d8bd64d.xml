@@ -16,11 +16,11 @@
         <label>QuickCare Case</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_snc_quickcare_case</name>
-        <number_ref display_value="">2ee1e0dc728940a7aecef17bc2c8c12d</number_ref>
+        <number_ref display_value="CS-">2ee1e0dc728940a7aecef17bc2c8c12d</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>
-        <super_class display_value="Task" name="task">6ca9bbf64d4303101af62215464c3293</super_class>
+        <super_class display_value="Task" name="task">fc4e9d04a56103108bb220b7a4d21277</super_class>
         <sys_class_name>sys_db_object</sys_class_name>
         <sys_created_by>Xoche09</sys_created_by>
         <sys_created_on>2026-11-25 06:32:25</sys_created_on>

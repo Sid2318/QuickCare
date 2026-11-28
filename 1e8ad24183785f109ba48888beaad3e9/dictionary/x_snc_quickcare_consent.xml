@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="c5454e4b832041479476ed365bdd7903" label="Consent" name="x_snc_quickcare_consent" type="collection">
+        <element attributes="edge_encryption_enabled=true" default="data_processing" display="true" label="Consent type" max_length="30" name="consent_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Share details with insurer" sequence="5" value="share_with_insurer"/>
+                <element inactive_on_update="false" label="Email updates" sequence="3" value="email_updates"/>
+                <element inactive_on_update="false" label="Text message updates" sequence="2" value="sms_updates"/>
+                <element inactive_on_update="false" label="Share address with carrier" sequence="4" value="share_with_carrier"/>
+                <element inactive_on_update="false" label="Store and use my details" sequence="1" value="data_processing"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Patient" mandatory="true" max_length="32" name="patient" reference="x_snc_quickcare_patient" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Notes" max_length="1000" name="notes" type="multi_two_lines"/>
+        <element label="Granted on" max_length="30" name="granted_on" type="glide_date_time"/>
+        <element attributes="edge_encryption_enabled=true" default="portal" label="Captured via" max_length="30" name="captured_channel" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Phone" sequence="2" value="phone"/>
+                <element inactive_on_update="false" label="Paper form" sequence="3" value="paper"/>
+                <element inactive_on_update="false" label="Portal" sequence="1" value="portal"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Granted" max_length="30" name="granted" type="boolean"/>
+        <element label="Withdrawn on" max_length="30" name="revoked_on" type="glide_date_time"/>
+        <index name="index">
+            <element name="patient"/>
+        </index>
+    </element>
+</database>

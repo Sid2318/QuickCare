@@ -33,7 +33,7 @@
         <short_description/>
         <size>md</size>
         <sp_column display_value="0">2531030183bc5f109ba48888beaad32c</sp_column>
-        <sp_widget display_value="CT Simulated phone">e321c3c5eb789f107932f56ccad0cddd</sp_widget>
+        <sp_widget display_value="CT Message log">e321c3c5eb789f107932f56ccad0cddd</sp_widget>
         <sys_class_name>sp_instance</sys_class_name>
         <sys_created_by>Xoche09</sys_created_by>
         <sys_created_on>2026-11-25 08:48:38</sys_created_on>

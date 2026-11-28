@@ -29,7 +29,7 @@
         <function_field>false</function_field>
         <internal_type display_value="">glide_date_time</internal_type>
         <mandatory>false</mandatory>
-        <max_length/>
+        <max_length>30</max_length>
         <name>x_snc_quickcare_case</name>
         <next_element/>
         <primary>false</primary>
@@ -48,7 +48,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>Xoche09</sys_created_by>
         <sys_created_on>2026-11-25 06:32:32</sys_created_on>
-        <sys_id>4eae6feaaf004cac8e422eae23df270b</sys_id>
         <sys_name>When it started</sys_name>
         <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
         <sys_policy/>
