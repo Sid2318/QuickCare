@@ -34,10 +34,10 @@
     var statusMap = {
         '1': "We've got your report. Someone will look at it shortly.",
         '2': 'An agent is looking into this now.',
-        '3': 'We need something from you to carry on.',
-        '4': "We've passed this to our safety team, who will contact you.",
-        '5': 'This has been sorted. Tell us if anything is still wrong.',
-        '6': 'This is closed. You can report a new problem any time.'
+        '-5': 'We need something from you to carry on.',
+        '10': "We've passed this to our safety team, who will contact you.",
+        '3': 'This has been sorted. Tell us if anything is still wrong.',
+        '4': 'This is closed. You can report a new problem any time.'
     };
 
     var state = '' + (current.getValue('state') || '');
@@ -79,7 +79,7 @@
         }
     }
 
-    if (stateChanged && state === '5' && !current.getValue('resolved_at')) {
+    if (stateChanged && state === '3' && !current.getValue('resolved_at')) {
         current.setValue('resolved_at', new GlideDateTime().getValue());
     }
 
@@ -101,7 +101,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>87179590cf8b4f16a21ac9f77a8767f9</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>Case: Patient status and first response</sys_name>
         <sys_overrides/>
         <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
@@ -109,7 +109,7 @@
         <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
         <sys_update_name>sys_script_87179590cf8b4f16a21ac9f77a8767f9</sys_update_name>
         <sys_updated_by>Xoche09</sys_updated_by>
-        <sys_updated_on>2026-11-25 06:48:36</sys_updated_on>
+        <sys_updated_on>2026-11-25 08:35:28</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>

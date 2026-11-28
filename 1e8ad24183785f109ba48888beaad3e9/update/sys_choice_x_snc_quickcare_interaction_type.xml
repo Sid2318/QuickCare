@@ -136,5 +136,25 @@
             <sys_updated_on>2026-11-25 08:40:37</sys_updated_on>
             <value>alert</value>
         </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Clinic visit</label>
+            <language>en</language>
+            <name>x_snc_quickcare_interaction</name>
+            <sequence>710</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 09:44:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>68fd8fc5ebf89f107932f56ccad0cd1b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 09:44:16</sys_updated_on>
+            <value>appointment</value>
+        </sys_choice>
     </sys_choice>
 </record_update>
