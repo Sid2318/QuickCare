@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="a071acd1927f4fa2935f8547483796c3" label="Request" name="x_snc_quickcare_request" type="collection">
+        <element attributes="edge_encryption_enabled=true" label="Previous state" max_length="30" name="previous_state" read_only="true" read_only_option="instance_configured" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Delayed" sequence="7" value="delayed"/>
+                <element inactive_on_update="false" label="Delivered" sequence="6" value="delivered"/>
+                <element inactive_on_update="false" label="Insurance check" sequence="2" value="insurance_check"/>
+                <element inactive_on_update="false" label="Approved" sequence="4" value="approved"/>
+                <element inactive_on_update="false" label="On its way" sequence="5" value="shipped"/>
+                <element inactive_on_update="false" label="We need something from you" sequence="3" value="needs_info"/>
+                <element inactive_on_update="false" label="Prescribed" sequence="1" value="prescribed"/>
+            </choice>
+        </element>
+        <element label="State changed at" max_length="30" name="state_changed_at" read_only="true" read_only_option="instance_configured" type="glide_date_time"/>
+        <element label="Tracking number" max_length="60" name="tracking_number" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="prescribed" label="State" max_length="30" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="We need something from you" sequence="3" value="needs_info"/>
+                <element inactive_on_update="false" label="Delayed" sequence="7" value="delayed"/>
+                <element inactive_on_update="false" label="Delivered" sequence="6" value="delivered"/>
+                <element inactive_on_update="false" label="On its way" sequence="5" value="shipped"/>
+                <element inactive_on_update="false" label="Insurance check" sequence="2" value="insurance_check"/>
+                <element inactive_on_update="false" label="Approved" sequence="4" value="approved"/>
+                <element inactive_on_update="false" label="Prescribed" sequence="1" value="prescribed"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Assignment group" max_length="32" name="assignment_group" reference="sys_user_group" type="reference"/>
+        <element label="Insurer" max_length="100" name="insurer" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="What the patient needs to do" max_length="1000" name="patient_action_text" type="multi_two_lines"/>
+        <element label="Item" max_length="100" name="product" type="string"/>
+        <element label="Carrier" max_length="100" name="carrier" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="true" label="Active" max_length="30" name="active" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Assigned to" max_length="32" name="assigned_to" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" default="medicine" label="Type" max_length="30" name="type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Medicine" sequence="1" value="medicine"/>
+                <element inactive_on_update="false" label="Test" sequence="2" value="lab_test"/>
+                <element inactive_on_update="false" label="Delivery" sequence="3" value="delivery"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Patient" mandatory="true" max_length="32" name="patient" reference="x_snc_quickcare_patient" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Patient action needed" max_length="30" name="patient_action_needed" type="boolean"/>
+        <element label="Expected by" max_length="30" name="eta" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true" label="What happens next" max_length="1000" name="next_step_text" type="multi_two_lines"/>
+        <element default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="What is holding this up" max_length="1000" name="blocker_text" type="multi_two_lines"/>
+        <index name="index">
+            <element name="assigned_to"/>
+        </index>
+        <index name="index2">
+            <element name="assignment_group"/>
+        </index>
+        <index name="index3">
+            <element name="patient"/>
+        </index>
+    </element>
+</database>

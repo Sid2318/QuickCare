@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
+    <sp_theme action="INSERT_OR_UPDATE">
+        <css_variables/>
+        <footer/>
+        <footer_fixed>true</footer_fixed>
+        <header display_value="QuickCare Header">fe63cb0deb789f107932f56ccad0cde9</header>
+        <icon/>
+        <logo/>
+        <logo_alt_text/>
+        <matching_now_experience_theme/>
+        <name>QuickCare Theme</name>
+        <navbar_fixed>true</navbar_fixed>
+        <sys_class_name>sp_theme</sys_class_name>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 08:58:18</sys_created_on>
+        <sys_id>5f634f0deb789f107932f56ccad0cd41</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>QuickCare Theme</sys_name>
+        <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+        <sys_update_name>sp_theme_5f634f0deb789f107932f56ccad0cd41</sys_update_name>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 08:58:18</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_theme>
+</record_update>

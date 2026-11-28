@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_quickcare.QuickCareActions</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Portal and agent actions</description>
+        <mobile_callable>false</mobile_callable>
+        <name>QuickCareActions</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var QuickCareActions = Class.create();
+QuickCareActions.prototype = {
+    initialize: function () {
+        this.util = new QuickCareUtil();
+    },
+
+    _group: function (name) {
+        var g = new GlideRecord('sys_user_group');
+        return g.get('name', name) ? g.getUniqueValue() : '';
+    },
+
+    _isAgent: function () {
+        return gs.hasRole('x_snc_quickcare.ct_agent') || gs.hasRole('x_snc_quickcare.ct_admin');
+    },
+
+    /** The signed-in patient may act only for themselves. Agents may act for anyone. */
+    _canActFor: function (patientId) {
+        if (this._isAgent()) return true;
+        var p = new GlideRecord('x_snc_quickcare_patient');
+        return p.get(patientId) && p.getValue('user') === gs.getUserID();
+    },
+
+    talkToSomeone: function (patientId, requestId) {
+        if (!patientId || !this._canActFor(patientId)) return { ok: false, error: 'not allowed' };
+        var summary = this.util.buildSummary(patientId);
+        var c = new GlideRecord('x_snc_quickcare_case');
+        c.initialize();
+        c.setValue('patient', patientId);
+        if (requestId) c.setValue('request', requestId);
+        c.setValue('category', 'other');
+        c.setValue('input_method', 'portal_form');
+        c.setValue('short_description', 'Patient asked to talk to someone');
+        c.setValue('description', 'The patient asked to speak to a care agent from the portal.');
+        c.setValue('ai_summary', summary);
+        c.setValue('assignment_group', this._group('CT Support Agents'));
+        var cid = c.insert();
+        this.util.addInteraction({
+            patient: patientId, request: requestId || '', 'case': cid,
+            title: 'You asked to talk to someone', type: 'contact_request', channel: 'portal',
+            summary: 'A care agent will contact you soon. They can already see your recent updates, so you do not need to repeat yourself.',
+            visible_to_patient: true
+        });
+        var gr = new GlideRecord('x_snc_quickcare_case');
+        gr.get(cid);
+        return { ok: true, number: gr.getValue('number'), agent: 'Anna', callback: 'within 1 working day' };
+    },
+
+    addNote: function (caseId, text, visible) {
+        if (!this._isAgent()) return { ok: false, error: 'agents only' };
+        var c = new GlideRecord('x_snc_quickcare_case');
+        if (!c.get(caseId) || !text) return { ok: false, error: 'bad input' };
+        this.util.addInteraction({
+            patient: c.getValue('patient'), request: c.getValue('request') || '', 'case': caseId,
+            title: visible ? 'Message from your care team' : 'Internal note',
+            summary: ('' + text).substring(0, 1500), type: 'note', channel: 'system',
+            visible_to_patient: !!visible, agent: gs.getUserID()
+        });
+        return { ok: true };
+    },
+
+    generateSummary: function (caseId) {
+        if (!this._isAgent()) return { ok: false, error: 'agents only' };
+        var c = new GlideRecord('x_snc_quickcare_case');
+        if (!c.get(caseId)) return { ok: false };
+        var consentOff = new GlideRecord('x_snc_quickcare_consent');
+        consentOff.addQuery('patient', c.getValue('patient'));
+        consentOff.addQuery('consent_type', 'data_processing');
+        consentOff.addQuery('granted', false);
+        consentOff.setLimit(1);
+        consentOff.query();
+        if (consentOff.hasNext()) return { ok: false, error: 'patient has not consented' };
+        var actions = this.util.suggestActions(c);
+        c.setValue('ai_summary', this.util.buildSummary(c.getValue('patient')));
+        c.setValue('suggested_actions', Array.isArray(actions) ? actions.join('\n') : ('' + actions));
+        c.update();
+        return { ok: true };
+    },
+
+    resetDemo: function () {
+        if (!gs.hasRole('x_snc_quickcare.ct_admin')) return { ok: false, error: 'admin only' };
+        var keep = ['Prescription received', 'Request moved to Insurance check', 'Call with Support (Anna)',
+                    'Insurer contacted', 'You asked about timing', 'Reminder sent'];
+        var demo = ['Maria K.', 'John P.', 'QA Tester'];
+        var ids = [];
+        var p = new GlideRecord('x_snc_quickcare_patient');
+        p.addQuery('name', 'IN', demo.join(','));
+        p.query();
+        while (p.next()) ids.push(p.getUniqueValue());
+        ['x_snc_quickcare_case', 'x_snc_quickcare_sms_outbox'].forEach(function (t) {
+            var g = new GlideRecord(t); g.addQuery('patient', 'IN', ids.join(',')); g.setWorkflow(false); g.deleteMultiple();
+        });
+        var maria = new GlideRecord('x_snc_quickcare_patient'); maria.get('name', 'Maria K.');
+        var it = new GlideRecord('x_snc_quickcare_interaction');
+        it.addQuery('patient', 'IN', ids.join(','));
+        it.addQuery('title', 'NOT IN', keep.join(','));
+        it.addQuery('patient', maria.getUniqueValue());
+        it.setWorkflow(false); it.deleteMultiple();
+        var qa = new GlideRecord('x_snc_quickcare_interaction');
+        qa.addQuery('patient.name', 'QA Tester'); qa.setWorkflow(false); qa.deleteMultiple();
+        var r = new GlideRecord('x_snc_quickcare_request');
+        r.addQuery('patient', maria.getUniqueValue());
+        r.query();
+        if (r.next()) {
+            r.setValue('state', 'insurance_check'); r.setValue('previous_state', '');
+            r.setValue('blocker_text', "Your insurer needs one more detail. You don't need to do anything right now.");
+            r.setValue('patient_action_needed', false); r.setValue('active', true);
+            r.setWorkflow(false); r.update();
+        }
+        var qr = new GlideRecord('x_snc_quickcare_request');
+        qr.addQuery('patient.name', 'QA Tester'); qr.setWorkflow(false); qr.deleteMultiple();
+        return { ok: true };
+    },
+
+    type: 'QuickCareActions'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 08:36:04</sys_created_on>
+        <sys_id>615e728deb389f107932f56ccad0cdc0</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>QuickCareActions</sys_name>
+        <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+        <sys_update_name>sys_script_include_615e728deb389f107932f56ccad0cdc0</sys_update_name>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 08:40:07</sys_updated_on>
+    </sys_script_include>
+</record_update>

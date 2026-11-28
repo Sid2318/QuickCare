@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="7f6b4a7d38274a2a93ea34365d8bd64d" extends="task" label="QuickCare Case" name="x_snc_quickcare_case" type="collection">
+        <element attributes="edge_encryption_enabled=true" hint="Generated recap of what the patient reported. Informational only." label="Summary for agent" max_length="4000" name="ai_summary" read_only="true" read_only_option="instance_configured" type="multi_two_lines"/>
+        <element attributes="edge_encryption_enabled=true" label="Escalated" max_length="30" name="escalated" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" default="portal_form" label="Reported via" max_length="30" name="input_method" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Portal form" sequence="1" value="portal_form"/>
+                <element inactive_on_update="false" label="Chat" sequence="3" value="chat"/>
+                <element inactive_on_update="false" label="Phone" sequence="4" value="phone"/>
+                <element inactive_on_update="false" label="Email" sequence="5" value="email"/>
+                <element inactive_on_update="false" label="Voice" sequence="2" value="voice"/>
+            </choice>
+        </element>
+        <element label="When it started" max_length="30" name="onset" type="glide_date_time"/>
+        <element label="Matched urgent keywords" max_length="500" name="matched_keywords" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="Status shown to patient" max_length="255" name="patient_visible_status" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Getting worse" max_length="30" name="getting_worse" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Patient" mandatory="true" max_length="32" name="patient" reference="x_snc_quickcare_patient" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" hint="Administrative routing and handling steps only — for example who to contact or which team to assign. Never clinical guidance or advice." label="Suggested administrative next actions (not clinical guidance)" max_length="4000" name="suggested_actions" read_only="true" read_only_option="instance_configured" type="multi_two_lines"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Related request" max_length="32" name="request" reference="x_snc_quickcare_request" type="reference"/>
+        <element label="Resolved at" max_length="30" name="resolved_at" type="glide_date_time"/>
+        <element attributes="edge_encryption_enabled=true" hint="Routing category used to send this case to the right team. Not a clinical assessment." label="What this is about" max_length="30" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Insurance or cover" sequence="4" value="insurance"/>
+                <element inactive_on_update="false" label="Something else" sequence="6" value="other"/>
+                <element inactive_on_update="false" label="Device or packaging problem" sequence="5" value="device_problem"/>
+                <element inactive_on_update="false" label="Taking too long" sequence="2" value="delay"/>
+                <element inactive_on_update="false" label="Delivery problem" sequence="3" value="delivery_problem"/>
+                <element inactive_on_update="false" label="Problem after taking it" sequence="1" value="side_effect"/>
+            </choice>
+        </element>
+        <element label="First response at" max_length="30" name="first_response_at" type="glide_date_time"/>
+        <element attributes="edge_encryption_enabled=true" label="Urgent" max_length="30" name="is_urgent" type="boolean"/>
+    </element>
+</database>

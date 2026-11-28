@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($rootScope, $scope, $timeout, $interval, spUtil) {
+  var c = this;
+  c.sel = null; c.pending = ''; c.busy = false; c.justUpdated = false; c.noteOpen = false; c.note = {text: '', visible: true}; c.search = ''; c.toast = ''; c.err = '';
+  var known = {}, knownQ = null;
+  $rootScope.$on('qc.search', function (e, q) { c.search = (q || '').toLowerCase(); });
+  c.filtered = function () {
+    if (!c.data.queue) return [];
+    if (!c.search) return c.data.queue;
+    return c.data.queue.filter(function (q) { return (q.name + ' ' + q.subtitle + ' ' + q.chips.map(function (x) { return x.t; }).join(' ')).toLowerCase().indexOf(c.search) > -1; });
+  };
+  function apply(r, keepPending) {
+    var d = r.data, prevState = c.data.request && c.data.request.state, newItems = 0;
+    (d.timeline || []).forEach(function (e) { if (!known[e.id]) { if (c.loaded) newItems++; known[e.id] = true; } });
+    var fresh = (d.queue || []).filter(function (q) { return knownQ && !knownQ[q.key] && q.urgent; })[0];
+    knownQ = {}; (d.queue || []).forEach(function (q) { knownQ[q.key] = true; });
+    if (fresh) { c.utoast = fresh; $timeout(function () { c.utoast = null; }, 6000); }
+    c.data = d; c.sel = d.selected; c.loaded = true;
+    if (!keepPending || !c.pending || (d.request && d.request.state !== prevState)) c.pending = d.request ? d.request.state : '';
+    if (newItems && !c.busy) { c.toast = 'New activity on this patient'; $timeout(function () { c.toast = ''; }, 2400); }
+  }
+  c.load = function (extra, keep) { return c.server.get(angular.extend({patientId: c.sel}, extra || {})).then(function (r) { apply(r, keep); return r.data; }); };
+  c.pick = function (q) { c.sel = q.patientId; c.noteOpen = false; c.err = ''; known = {}; c.loaded = false; c.load(); };
+  c.age = function (p) { return p.age !== '' ? 'AGE ' + p.age : ''; };
+  c.statusCls = function () { var s = c.data.request && c.data.request.state; return s == 'delayed' || s == 'needs_info' ? 'warn' : (s == 'prescribed' || s == 'insurance_check' ? 'blue' : ''); };
+  c.update = function () {
+    if (!c.data.request || c.pending === c.data.request.state) return;
+    c.busy = true; c.err = '';
+    c.load({action: 'setState', requestId: c.data.request.requestId, state: c.pending}).then(function (d) {
+      c.busy = false;
+      if (d.result && d.result.ok) { c.justUpdated = true; $timeout(function () { c.justUpdated = false; }, 2200); }
+      else { c.err = (d.result && d.result.msg) || 'Could not update.'; }
+    });
+  };
+  c.sendNote = function () {
+    if (!c.note.text.trim()) return; c.busy = true;
+    c.load({action: 'note', caseId: c.data.case ? c.data.case.id : '', requestId: c.data.request ? c.data.request.requestId : '', text: c.note.text, visible: c.note.visible}).then(function () {
+      c.busy = false; c.note.text = ''; c.noteOpen = false; c.toast = 'Note added'; $timeout(function () { c.toast = ''; }, 1800);
+    });
+  };
+  c.accept = function () { c.busy = true; c.load({action: 'accept', caseId: c.data.waiting.caseId}).then(function () { c.busy = false; c.toast = 'Accepted. You are now handling this patient.'; $timeout(function () { c.toast = ''; }, 2200); }); };
+  c.apply = function (t) { c.note.text = t; c.noteOpen = true; };
+  c.act = function (a) { c.busy = true; c.load({action: a, caseId: c.data.case.id}).then(function () { c.busy = false; c.toast = a == 'summary' ? 'Summary refreshed. AI-generated, please verify.' : 'Done'; $timeout(function () { c.toast = ''; }, 2200); }); };
+  c.icon = function (e, i) { if (i === 0 && e.type == 'state_change') return 'fa-check'; return {state_change:'fa-check', call:'fa-phone', note:'fa-pencil', alert:'fa-exclamation-triangle', message:'fa-comment', document:'fa-file-text-o', contact_request:'fa-headphones'}[e.type] || 'fa-file-o'; };
+  c.time = function (w) { var d = new Date(w), n = new Date(), same = d.toDateString() === n.toDateString(); var diff = Math.round((n - d) / 60000);
+    if (diff < 1) return 'just now'; if (diff < 60) return diff + 'm ago';
+    return (same ? 'today ' : d.toLocaleDateString('en-GB', {weekday: 'long'}) + ' ') + d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}); };
+  // init
+  if (c.data && c.data.queue) { knownQ = {}; c.data.queue.forEach(function (q) { knownQ[q.key] = true; }); }
+  if (c.data && c.data.denied !== true) { c.sel = c.data.selected; c.pending = c.data.request ? c.data.request.state : ''; c.loaded = true; (c.data.timeline || []).forEach(function (e) { known[e.id] = true; }); }
+  ['request', 'case', 'interaction'].forEach(function (t) { spUtil.recordWatch($scope, 'x_snc_quickcare_' + t, '', function () { if (!c.busy) c.load({}, true); }); });
+  var iv = $interval(function () { if (!c.busy) c.load({}, true); }, 15000); $scope.$on('$destroy', function () { $interval.cancel(iv); });
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.awbar{background:#0d47a1;color:#fff;display:flex;align-items:center;gap:22px;padding:0 24px;height:64px;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+.awbar .mark{width:34px;height:34px;border-radius:9px;background:#fff;color:#0d47a1;display:flex;align-items:center;justify-content:center;font-size:.9em}
+.awbar .name{font-weight:800;font-size:1.15em;letter-spacing:-.01em}
+.awbar .ws{opacity:.8;font-weight:500;margin-left:-8px}
+.awbar .search{flex:0 1 420px;position:relative;margin-left:18px}
+.awbar .search input{width:100%;height:38px;border:0;border-radius:9px;background:rgba(255,255,255,.16);color:#fff;padding:0 14px 0 38px;font:inherit;font-size:.92em}
+.awbar .search input::placeholder{color:rgba(255,255,255,.75)}
+.awbar .search input:focus{outline:2px solid #fff;background:rgba(255,255,255,.24)}
+.awbar .search i{position:absolute;left:13px;top:11px;opacity:.85}
+.awbar .gap{flex:1}
+.awbar .online{display:flex;align-items:center;gap:8px;font-size:.9em}
+.awbar .online:before{content:"";width:9px;height:9px;border-radius:50%;background:#37d67a}
+.awbar a.pl{color:#fff;opacity:.85;font-size:.88em;text-decoration:underline}
+.awbar .av2{width:36px;height:36px;border-radius:50%;background:#5c8fd6;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.aw{--ink:#17233a;--mut:#667388;--line:#e3e8f0;--blue:#1565c0;--green:#2e7d32;--green2:#e3f3e6;--amber:#a15c00;--amber2:#fff1d6;--red:#c62828;--red2:#fdeaea;
+  display:grid;grid-template-columns:300px minmax(0,1fr) 340px;height:calc(100vh - 66px);min-height:620px;background:#f4f6fb;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);font-size:14.5px;margin:0 -15px}
+.aw *{box-sizing:border-box}
+.aw ::-webkit-scrollbar{width:8px}.aw ::-webkit-scrollbar-thumb{background:#cfd7e3;border-radius:8px}
+.aw .queue{background:#f4f6fb;border-right:1px solid var(--line);overflow:auto;padding:16px 14px}
+.aw .qhead{display:flex;justify-content:space-between;font-size:.74em;font-weight:700;letter-spacing:.09em;color:var(--mut);margin:2px 4px 12px}
+.aw .qcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;cursor:pointer;font:inherit;color:inherit;transition:box-shadow .15s}
+.aw .qcard:hover{box-shadow:0 4px 14px rgba(21,40,80,.1)}
+.aw .qcard.sel{border:2px solid var(--blue);padding:11px 13px;background:#fbfdff}
+.aw .qtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.aw .qtop b{font-size:1.04em}
+.aw .qsub{color:var(--mut);font-size:.88em;margin:2px 0 8px}
+.aw .sla{background:#eef1f6;color:#55627a;border-radius:7px;padding:2px 8px;font-size:.78em;font-weight:600;white-space:nowrap}
+.aw .sla.late{background:var(--red2);color:var(--red)}
+.aw .chip{display:inline-block;border-radius:6px;padding:2px 9px;font-size:.72em;font-weight:700;letter-spacing:.04em;background:#e8edf4;color:#44546d;margin-right:6px}
+.aw .chip.green{background:var(--green2);color:var(--green)}.aw .chip.amber{background:var(--amber2);color:var(--amber)}.aw .chip.red{background:var(--red2);color:var(--red)}.aw .chip.blue{background:#e4eefb;color:#1d59a6}
+.aw .main{overflow:auto;padding:22px 28px;background:#fff;border-right:1px solid var(--line)}
+.aw .phead{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.aw .bigav{width:54px;height:54px;border-radius:50%;background:#dbe8fb;color:#1d59a6;font-weight:800;font-size:1.15em;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.aw .phead h2{margin:0 0 6px;font-size:1.5em;font-weight:800}
+.aw .phead .sp{flex:1}
+.aw .status{background:var(--green2);color:var(--green);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.88em}
+.aw .status.warn{background:var(--amber2);color:var(--amber)}.aw .status.blue{background:#e4eefb;color:#1d59a6}
+.aw .rcard{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:22px;box-shadow:0 1px 3px rgba(21,40,80,.05)}
+.aw .rcard h3{margin:0 0 3px;font-size:1.12em;font-weight:800}
+.aw .rcard .meta{color:var(--mut);font-size:.9em}
+.aw .stp{display:flex;margin:20px 6px 8px;list-style:none;padding:0}
+.aw .stp li{flex:1;text-align:center;position:relative;font-size:.76em;color:var(--mut);font-weight:600}
+.aw .stp li:before{content:"";position:absolute;top:9px;left:-50%;width:100%;height:4px;background:#e3e8f0}
+.aw .stp li:first-child:before{display:none}
+.aw .stp li.done:before,.aw .stp li.current:before{background:var(--green)}
+.aw .stp .d{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;margin:0 auto 7px;background:#e3e8f0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7em}
+.aw .stp li.done .d{background:var(--green)}
+.aw .stp li.current .d{background:var(--blue);box-shadow:0 0 0 5px #d7e6fa;width:24px;height:24px;margin-top:-1px}
+.aw .stp li.current{color:var(--ink)}
+.aw .acts{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.aw select{height:42px;min-width:230px;border:1px solid #cfd7e3;border-radius:9px;padding:0 12px;font:inherit;background:#fff;color:var(--ink)}
+.aw .abtn{height:42px;padding:0 20px;border-radius:9px;border:1px solid #cfd7e3;background:#fff;color:#1d59a6;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.aw .abtn:hover:not(:disabled){background:#f1f6fd}
+.aw .abtn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.aw .abtn.ok{background:var(--green);border-color:var(--green);color:#fff}
+.aw .abtn.danger{color:var(--red);border-color:#efc2c2}
+.aw .abtn:disabled{opacity:.5;cursor:not-allowed}
+.aw .shown{font-size:.86em;margin-top:12px;color:var(--ink)}.aw .shown b{font-weight:700}
+.aw .err{color:var(--red);font-weight:600;font-size:.88em;margin-top:8px}
+.aw .note{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.aw textarea{width:100%;min-height:84px;border:1px solid #cfd7e3;border-radius:9px;padding:10px 12px;font:inherit;resize:vertical}
+.aw textarea:focus,.aw select:focus,.aw input:focus{outline:2px solid #90b7ec;border-color:var(--blue)}
+.aw .sect{font-size:.74em;font-weight:700;letter-spacing:.09em;color:var(--mut);margin:6px 0 12px}
+.aw .ev{display:flex;gap:14px;padding:11px 0;align-items:flex-start}
+.aw .ev .ic{width:34px;height:34px;border-radius:50%;background:#eef1f6;color:#52627c;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.aw .ev.first .ic{background:var(--green2);color:var(--green)}
+.aw .ev.int .ic{background:var(--amber2);color:var(--amber)}
+.aw .ev b{display:block;font-weight:700}.aw .ev small{color:var(--mut)}
+.aw .ev.fresh{animation:awf 1.8s ease-out 1}@keyframes awf{from{background:#e4eefb}to{background:transparent}}
+.aw .right{overflow:auto;padding:22px 22px;background:#fff}
+.aw .aih{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.aw .aih span:first-child{color:#1d59a6;font-weight:800;font-size:.76em;letter-spacing:.09em}
+.aw .tag{background:var(--amber2);color:var(--amber);border-radius:999px;padding:3px 11px;font-size:.7em;font-weight:800;letter-spacing:.05em}
+.aw .sumtxt{white-space:pre-line;font-size:.95em}
+.aw .sugg{margin-top:18px}
+.aw .sg{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer;font:inherit;color:var(--ink)}
+.aw .sg:hover{border-color:var(--blue);background:#f5f9ff}
+.aw .sg i{color:var(--blue);margin-right:8px}
+.aw .facts{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.aw .facts dl{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;margin:0}.aw .facts dt{color:var(--mut)}.aw .facts dd{margin:0;font-weight:600}
+.aw .empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--mut)}
+.aw .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#17233a;color:#fff;padding:12px 22px;border-radius:10px;z-index:90}
+.aw :focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.aw *{animation:none!important;transition:none!important}}
+.aw .qcard.urg{background:#fff1f1;border-color:#ef9a9a}.aw .qcard.urg.sel{border-color:#c62828}
+.aw .qcard.urg .sla{background:#c62828;color:#fff}
+.aw .chip.redsolid{background:#c62828;color:#fff}
+.aw .waitbar{display:flex;align-items:center;gap:12px;background:#fff8e1;border:1px solid #ffe08a;border-radius:12px;padding:10px 14px;margin-bottom:14px;animation:awf 1.8s ease-out 1}
+.aw .waitbar i{color:#b26a00;font-size:1.3em}.aw .waitbar b{flex:1}
+.aw .utoast{position:fixed;right:30px;top:84px;width:380px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;z-index:95;animation:awf 1s ease-out 1}
+.aw .utoast .ti{width:44px;height:44px;border-radius:14px;background:#ffebee;color:#c62828;display:flex;align-items:center;justify-content:center;font-size:1.4em;flex:none}
+.aw .utoast b{display:block;color:#c62828}.aw .utoast span{color:#4b586a;font-size:.92em}
+.aw .ocase{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.93em}
+.aw .ocase small{display:block;color:var(--mut)}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>ct-agent</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>CT Agent workspace</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+  var P = 'x_snc_quickcare_';
+  var staff = gs.hasRole('x_snc_quickcare.ct_agent') || gs.hasRole('x_snc_quickcare.ct_admin');
+  if (!staff) { data.denied = true; return; }
+  var util = new QuickCareUtil();
+  var actions = new QuickCareActions();
+  var ALLOWED = {prescribed: ['insurance_check', 'delayed'], insurance_check: ['needs_info', 'approved', 'delayed'],
+                 needs_info: ['insurance_check', 'approved', 'delayed'], approved: ['shipped', 'delayed'], shipped: ['delivered', 'delayed'], delivered: []};
+  var BOOL = function (v) { return v === '1' || v === 'true' || v === true; };
+  var iso = function (v) { return ('' + v).replace(' ', 'T') + 'Z'; };
+
+  // ---------- actions ----------
+  data.result = null;
+  if (input && input.action == 'setState') {
+    var r = new GlideRecord(P + 'request');
+    if (r.get(input.requestId)) {
+      var before = r.getValue('state');
+      r.setValue('state', input.state);
+      r.update();
+      var chk = new GlideRecord(P + 'request'); chk.get(input.requestId);
+      var ok = chk.getValue('state') === input.state;
+      data.result = {ok: ok, msg: ok ? '' : 'This request cannot move from "' + util._stepLabel(before) + '" to "' + util._stepLabel(input.state) + '".'};
+    }
+  } else if (input && input.action == 'note') {
+    data.result = actions.addNote(input.caseId, input.text, !!input.visible);
+    if (!input.caseId) {
+      util.addInteraction({patient: input.patientId, request: input.requestId || '', title: input.visible ? 'Message from your care team' : 'Internal note',
+        summary: ('' + input.text).substring(0, 1500), type: 'note', channel: 'system', visible_to_patient: !!input.visible, agent: gs.getUserID()});
+      data.result = {ok: true};
+    }
+  } else if (input && input.action == 'accept') {
+    var ac0 = new GlideRecord(P + 'case');
+    if (ac0.get(input.caseId)) { ac0.setValue('state', '2'); ac0.setValue('assigned_to', gs.getUserID()); ac0.update(); data.result = {ok: true}; }
+  } else if (input && (input.action == 'escalate' || input.action == 'resolve' || input.action == 'summary')) {
+    if (input.action == 'summary') { data.result = actions.generateSummary(input.caseId); }
+    else {
+      var cs = new GlideRecord(P + 'case');
+      if (cs.get(input.caseId)) {
+        if (input.action == 'escalate') { cs.setValue('state', '10'); cs.setValue('escalated', true); cs.setValue('assignment_group', actions._group('CT Safety Team')); }
+        else cs.setValue('state', '3');
+        cs.update(); data.result = {ok: true};
+      }
+    }
+  }
+
+  // ---------- queue (one card per patient) ----------
+  var hoursLeft = function (caseId) {
+    try {
+      var s = new GlideRecord('task_sla'); s.addQuery('task', caseId); s.addQuery('stage', 'in_progress'); s.orderBy('planned_end_time'); s.setLimit(1); s.query();
+      if (!s.next()) return null;
+      var ms = new GlideDateTime(s.getValue('planned_end_time')).getNumericValue() - new GlideDateTime().getNumericValue();
+      return Math.round(ms / 36000) / 100;
+    } catch (e) { return null; }
+  };
+  var slaText = function (h) {
+    if (h === null) return '';
+    if (h < 0) return 'overdue';
+    if (h < 1) return Math.max(1, Math.round(h * 60)) + 'm left';
+    return Math.round(h) + 'h left';
+  };
+  var seen = {}, queue = [];
+  var cg = new GlideRecord(P + 'case');
+  cg.addActiveQuery(); cg.orderByDesc('is_urgent'); cg.orderBy('sys_created_on'); cg.setLimit(40); cg.query();
+  while (cg.next()) {
+    var pid = cg.getValue('patient'); if (seen[pid]) continue; seen[pid] = true;
+    var urgent = BOOL(cg.getValue('is_urgent')), h = hoursLeft(cg.getUniqueValue());
+    var chips = [{t: cg.getValue('number'), c: ''}];
+    if (urgent) chips.unshift({t: 'URGENT', c: 'redsolid'});
+    else if (cg.getValue('urgency') == '2') chips.unshift({t: 'HIGH', c: 'amber'});
+    queue.push({key: 'c' + cg.getUniqueValue(), patientId: pid, caseId: cg.getUniqueValue(), name: cg.getDisplayValue('patient'),
+      subtitle: cg.getValue('short_description') || cg.getDisplayValue('category'), chips: chips, kw: cg.getValue('matched_keywords'), number: cg.getValue('number'), sla: slaText(h), late: h !== null && h < 1, urgent: urgent, rank: urgent ? 0 : 1, h: h === null ? 9999 : h});
+  }
+  var rg = new GlideRecord(P + 'request');
+  rg.addActiveQuery(); rg.orderByDesc('sys_updated_on'); rg.setLimit(40); rg.query();
+  while (rg.next()) {
+    var rp = rg.getValue('patient'); if (seen[rp]) continue; seen[rp] = true;
+    var st = rg.getValue('state');
+    queue.push({key: 'r' + rg.getUniqueValue(), patientId: rp, caseId: '', name: rg.getDisplayValue('patient'),
+      subtitle: rg.getValue('product') + ' request · ' + rg.getValue('number'),
+      chips: [{t: util._stepLabel(st).toUpperCase(), c: st == 'delayed' || st == 'needs_info' ? 'amber' : (st == 'approved' || st == 'delivered' || st == 'shipped' ? 'green' : 'blue')}],
+      sla: '', late: false, urgent: false, rank: 2, h: 99999});
+  }
+  queue.sort(function (a, b) { return a.rank - b.rank || a.h - b.h; });
+  data.queue = queue;
+
+  // ---------- detail ----------
+  var sel = (input && input.patientId) || (queue.length ? queue[0].patientId : '');
+  data.selected = sel;
+  if (!sel) return;
+  var p = new GlideRecord(P + 'patient');
+  if (!p.get(sel)) return;
+  var nm = '' + p.getValue('name'), parts = nm.split(' ');
+  var age = '';
+  if (p.getValue('date_of_birth')) { var dob = new GlideDate(); dob.setValue(p.getValue('date_of_birth')); age = Math.floor((new GlideDateTime().getNumericValue() - new GlideDateTime(p.getValue('date_of_birth') + ' 00:00:00').getNumericValue()) / 31557600000); }
+  data.patient = {name: nm, initials: (parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase(), age: age,
+    language: p.getDisplayValue('language'), contact: p.getDisplayValue('contact_preference'), consent: BOOL(p.getValue('consent')), accessibility: p.getValue('accessibility_need')};
+
+  var rq = new GlideRecord(P + 'request'); rq.addQuery('patient', sel); rq.orderByDesc('active'); rq.orderByDesc('sys_created_on'); rq.setLimit(1); rq.query();
+  if (rq.next()) {
+    var sd = util.getStepperData(rq.getUniqueValue());
+    var cur = rq.getValue('state'), prev = rq.getValue('previous_state'), opts = [];
+    var next = cur == 'delayed' ? (prev ? [prev] : ['prescribed', 'insurance_check', 'approved', 'shipped']) : (ALLOWED[cur] || []);
+    opts.push({v: cur, l: util._stepLabel(cur)});
+    next.forEach(function (n) { opts.push({v: n, l: util._stepLabel(n)}); });
+    sd.requestId = rq.getUniqueValue(); sd.options = opts; sd.insurer = rq.getValue('insurer'); sd.carrier = rq.getValue('carrier');
+    data.request = sd;
+  }
+  var ac = new GlideRecord(P + 'case'); ac.addQuery('patient', sel); ac.addActiveQuery(); ac.orderByDesc('is_urgent'); ac.orderByDesc('sys_created_on'); ac.setLimit(1); ac.query();
+  if (ac.next()) {
+    data.case = {id: ac.getUniqueValue(), number: ac.getValue('number'), state: ac.getDisplayValue('state'), urgent: BOOL(ac.getValue('is_urgent')),
+      keywords: ac.getValue('matched_keywords'), escalated: BOOL(ac.getValue('escalated')), category: ac.getDisplayValue('category'),
+      summary: ac.getValue('ai_summary'), actions: ('' + (ac.getValue('suggested_actions') || '')).split('\n').filter(function (x) { return x; })};
+  }
+  data.cases = [];
+  var og = new GlideRecord(P + 'case'); og.addQuery('patient', sel); og.addActiveQuery(); og.orderByDesc('sys_created_on'); og.setLimit(5); og.query();
+  while (og.next()) {
+    data.cases.push({number: og.getValue('number'), desc: og.getValue('short_description'), state: og.getDisplayValue('state'), urgent: BOOL(og.getValue('is_urgent'))});
+    if (('' + og.getValue('short_description')).indexOf('Patient asked to talk') === 0 && og.getValue('state') == '1' && !data.waiting) data.waiting = {caseId: og.getUniqueValue()};
+  }
+  data.summary = (data.case && data.case.summary) || util.buildSummary(sel);
+  if (!data.case || !data.case.actions.length) data.suggestions = ['Review the patient timeline and update the blocker text', 'Send the patient a status message', 'Confirm the delivery address'];
+  else data.suggestions = data.case.actions;
+
+  data.timeline = [];
+  var ig = new GlideRecord(P + 'interaction'); ig.addQuery('patient', sel); ig.orderByDesc('occurred_at'); ig.setLimit(16); ig.query();
+  while (ig.next()) {
+    var by = ig.getDisplayValue('agent'), ch = ig.getDisplayValue('channel');
+    data.timeline.push({id: ig.getUniqueValue(), title: ig.getValue('title'), type: ig.getValue('type'), visible: BOOL(ig.getValue('visible_to_patient')),
+      by: (by ? 'by ' + by : 'System') + (ch && ch != 'System' ? ' · ' + ch : ''), when: iso(ig.getValue('occurred_at'))});
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 09:10:02</sys_created_on>
+        <sys_id>d316c78d83bc5f109ba48888beaad383</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>CT Agent workspace</sys_name>
+        <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+        <sys_update_name>sp_widget_d316c78d83bc5f109ba48888beaad383</sys_update_name>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 09:19:59</sys_updated_on>
+        <template><![CDATA[<div class="aw" ng-if="!c.data.denied">
+  <aside class="queue" aria-label="My queue">
+    <div class="qhead"><span>MY QUEUE</span><span>{{c.filtered().length}}</span></div>
+    <button class="qcard" ng-repeat="q in c.filtered() track by q.key" ng-class="{sel:c.sel==q.patientId, urg:q.urgent}" ng-click="c.pick(q)" aria-pressed="{{c.sel==q.patientId}}">
+      <div class="qtop"><b>{{q.name}}</b><span class="sla" ng-class="{late:q.late}" ng-if="q.sla">{{q.sla}}</span></div>
+      <div class="qsub">{{q.subtitle}}</div>
+      <span class="chip" ng-class="x.c" ng-repeat="x in q.chips">{{x.t}}</span>
+    </button>
+    <p class="qsub" ng-if="!c.filtered().length" style="padding:8px">Nothing in your queue.</p>
+  </aside>
+
+  <main class="main" ng-if="c.data.patient">
+    <div class="waitbar" ng-if="c.data.waiting" role="status"><i class="fa fa-phone" aria-hidden="true"></i><b>{{c.data.patient.name.split(' ')[0]}} is waiting to talk</b><button class="abtn pri" ng-click="c.accept()" ng-disabled="c.busy">Accept</button></div>
+    <div class="phead">
+      <span class="bigav" aria-hidden="true">{{c.data.patient.initials}}</span>
+      <div><h2>{{c.data.patient.name}}</h2>
+        <span class="chip" ng-if="c.data.patient.age !== ''">{{c.age(c.data.patient)}}</span>
+        <span class="chip" ng-if="c.data.patient.language">{{c.data.patient.language.toUpperCase()}}</span>
+        <span class="chip" ng-if="c.data.patient.contact">PREFERS {{c.data.patient.contact.toUpperCase()}}</span>
+        <span class="chip" ng-class="c.data.patient.consent ? 'green' : 'red'">CONSENT {{c.data.patient.consent ? '\u2713' : 'MISSING'}}</span>
+        <span class="chip red" ng-if="c.data.case.urgent">URGENT</span></div>
+      <span class="sp"></span>
+      <span class="status" ng-class="c.statusCls()" ng-if="c.data.request" aria-live="polite">{{c.data.request.state_label}}</span>
+    </div>
+
+    <section class="rcard" ng-if="c.data.request">
+      <h3>{{c.data.request.number}} &middot; {{c.data.request.product}}</h3>
+      <div class="meta"><span ng-if="c.data.request.insurer">Insurer: {{c.data.request.insurer}}</span><span ng-if="c.data.request.carrier"> &middot; Carrier: {{c.data.request.carrier}}</span></div>
+      <ol class="stp" aria-label="Request progress">
+        <li ng-repeat="s in c.data.request.steps" ng-class="s.status"><span class="d"><i ng-if="s.status=='done'" class="fa fa-check" aria-hidden="true"></i></span>{{s.label}}</li>
+      </ol>
+      <div class="acts">
+        <select ng-model="c.pending" ng-options="o.v as o.l for o in c.data.request.options" aria-label="Change request state"></select>
+        <button class="abtn" ng-class="c.justUpdated ? 'ok' : 'pri'" ng-click="c.update()" ng-disabled="c.busy || c.pending===c.data.request.state && !c.justUpdated">{{c.justUpdated ? 'Updated \u2713' : 'Update'}}</button>
+        <button class="abtn" ng-click="c.noteOpen=!c.noteOpen"><i class="fa fa-pencil" aria-hidden="true"></i> Add note</button>
+      </div>
+      <div class="err" role="alert" ng-if="c.err">{{c.err}}</div>
+      <div class="shown">Shown to patient: <b>&ldquo;{{c.data.request.blocker_text || c.data.request.next_step_text}}&rdquo;</b></div>
+      <div class="note" ng-if="c.noteOpen">
+        <textarea ng-model="c.note.text" placeholder="Write a note" aria-label="Note"></textarea>
+        <div class="acts"><label><input type="checkbox" ng-model="c.note.visible"> Show to patient</label>
+          <span style="flex:1"></span><button class="abtn pri" ng-click="c.sendNote()" ng-disabled="c.busy || !c.note.text.trim()">Save note</button></div>
+      </div>
+    </section>
+
+    <div class="sect">TIMELINE &middot; SHARED WITH PATIENT</div>
+    <div class="ev" ng-repeat="e in c.data.timeline track by e.id" ng-class="{first:$first && e.type=='state_change', int:!e.visible}">
+      <span class="ic"><i class="fa {{c.icon(e,$index)}}" aria-hidden="true"></i></span>
+      <div><b>{{e.title}}</b><small>{{e.by}} &middot; {{c.time(e.when)}}<span ng-if="!e.visible"> &middot; <i class="fa fa-lock" aria-hidden="true"></i> internal</span></small></div>
+    </div>
+  </main>
+  <main class="main" ng-if="!c.data.patient"><div class="empty">Select a patient from your queue.</div></main>
+
+  <aside class="right" aria-label="AI summary" ng-if="c.data.patient">
+    <div class="aih"><span><i class="fa fa-magic" aria-hidden="true"></i> AI SUMMARY</span><span class="tag">DRAFT &middot; VERIFY</span></div>
+    <p class="sumtxt">{{c.data.summary}}</p>
+    <p class="qsub" ng-if="c.data.case.keywords">Matched urgent keywords: <b style="color:#c62828">{{c.data.case.keywords}}</b></p>
+    <div class="sugg"><div class="sect">SUGGESTED NEXT ACTIONS</div>
+      <button class="sg" ng-repeat="s in c.data.suggestions" ng-click="c.apply(s)"><i class="fa fa-plus-circle" aria-hidden="true"></i>{{s}}</button></div>
+    <div class="acts" ng-if="c.data.case" style="margin-top:14px">
+      <button class="abtn" ng-click="c.act('summary')" ng-disabled="c.busy"><i class="fa fa-refresh" aria-hidden="true"></i> Refresh</button>
+      <button class="abtn danger" ng-click="c.act('escalate')" ng-disabled="c.busy || c.data.case.escalated">Escalate</button>
+      <button class="abtn" ng-click="c.act('resolve')" ng-disabled="c.busy">Resolve</button>
+    </div>
+    <div class="sugg" ng-if="c.data.cases.length"><div class="sect">OPEN CASES</div>
+      <div class="ocase" ng-repeat="k in c.data.cases"><div><b>{{k.number}}</b><small>{{k.desc}}</small></div><span class="chip" ng-class="k.urgent ? 'redsolid' : ''">{{k.urgent ? 'URGENT' : k.state}}</span></div></div>
+    <div class="facts"><div class="sect">PATIENT FACTS</div>
+      <dl><dt>Contact</dt><dd>{{c.data.patient.contact || '-'}}</dd><dt>Accessibility</dt><dd>{{c.data.patient.accessibility || 'None noted'}}</dd>
+      <dt>Consent</dt><dd>{{c.data.patient.consent ? 'Given' : 'Not given'}}</dd><dt ng-if="c.data.case">Open case</dt><dd ng-if="c.data.case">{{c.data.case.number}} &middot; {{c.data.case.state}}</dd></dl></div>
+  </aside>
+  <div class="utoast" ng-if="c.utoast" role="alert"><span class="ti"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i></span><div><b>URGENT case {{c.utoast.number}}</b><span>{{c.utoast.name}} &middot; matched: {{c.utoast.kw}}</span></div></div>
+  <div class="toast" ng-if="c.toast" role="status" aria-live="polite">{{c.toast}}</div>
+</div>
+<div class="aw" ng-if="c.data.denied" style="display:block;padding:40px"><h2>Agents only</h2><p>This workspace is for QuickCare care agents.</p></div>]]></template>
+    </sp_widget>
+</record_update>

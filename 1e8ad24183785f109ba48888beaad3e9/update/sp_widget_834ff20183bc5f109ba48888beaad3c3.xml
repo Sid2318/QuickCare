@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $interval, $window, spUtil) {
+  var c = this;
+  c.consent = false;
+  c.status = function(i) { return i < c.data.current ? 'done' : i == c.data.current ? 'now' : 'todo'; };
+  c.act = function(extra) { c.server.get(extra).then(function(r){ c.data = r.data; }); };
+  c.enroll = function() { c.act({ action: 'enroll', consent: c.consent }); };
+  c.pickRequest = function(id) { c.act({ requestId: id, patientId: c.data.patient && c.data.patient.id }); };
+  c.pickPatient = function(id) { c.act({ patientId: id }); };
+  c.link = function(page) { return '?id=' + page + (c.data.patient && c.data.patient.viewingAs ? '&patient=' + c.data.patient.id : ''); };
+  // live refresh: re-read every 10s without losing the selected request/patient
+  var t = $interval(function() {
+    if (c.data.mode == 'home') c.server.get({ requestId: c.data.selectedId, patientId: c.data.patient.id }).then(function(r){ c.data = r.data; });
+  }, 10000);
+  $scope.$on('$destroy', function(){ $interval.cancel(t); });
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.qc{max-width:760px;margin:0 auto;padding:24px 16px 110px;font-size:18px;color:#0b2a3d}
+.qc h1{font-size:32px;margin:0}.qc .sub{color:#556570}
+.path{display:flex;list-style:none;padding:0;margin:28px 0;justify-content:space-between}
+.path li{flex:1;text-align:center;position:relative}
+.path li:not(:last-child):after{content:"";position:absolute;top:19px;left:55%;width:90%;height:4px;background:#cfd8dc}
+.path li.done:not(:last-child):after{background:#2e7d32}
+.dot{display:inline-flex;width:40px;height:40px;border-radius:50%;background:#cfd8dc;align-items:center;justify-content:center;font-weight:700;position:relative;z-index:1}
+.done .dot{background:#2e7d32;color:#fff}.now .dot{background:#1565c0;color:#fff;box-shadow:0 0 0 6px #bbdefb}
+.lbl{display:block;font-size:14px;margin-top:6px}
+.card{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.card h2{font-size:18px;color:#1565c0;margin:0 0 6px}.card.ok{border-left:6px solid #2e7d32}.card.warn{border-left:6px solid #f9a825}
+.eta{font-size:26px;font-weight:700}
+.bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:12px;background:#fff;box-shadow:0 -2px 8px rgba(0,0,0,.15);justify-content:center}
+.btn{padding:14px 18px;border-radius:12px;border:2px solid #1565c0;color:#1565c0;font-weight:700;text-decoration:none}
+.btn.pri{background:#1565c0;color:#fff}.foot{text-align:center;font-size:13px;color:#556570}
+.chk{display:block;margin:14px 0}.chk input{width:22px;height:22px;margin-right:8px;vertical-align:middle}
+.btn[disabled]{opacity:.5}.btn{background:#fff;cursor:pointer;font-size:16px}.pick{display:block;margin:8px 0;width:100%;text-align:left}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{padding:8px 14px;border-radius:20px;border:2px solid #1565c0;background:#fff;color:#1565c0;font-weight:700}
+.tabs button.on{background:#1565c0;color:#fff}
+.viewas{background:#fff8e1;border:1px solid #f9a825;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:15px}
+.banner{border-radius:12px;padding:12px 16px;margin-bottom:14px;font-weight:700}
+.banner.needs{background:#fff3e0;color:#8a5a00}.banner.delay{background:#fdecea;color:#b71c1c}
+.branch .dot{background:#f9a825!important;box-shadow:0 0 0 6px #ffecb3!important}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>qc-patient-home</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>QC Patient Home</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var P = 'x_snc_quickcare_';
+  var MAIN = ['prescribed','insurance_check','approved','shipped','delivered'];
+  var isStaff = gs.hasRole(P.replace('x_snc_quickcare_','x_snc_quickcare.ct_agent')) ||
+                gs.hasRole('x_snc_quickcare.ct_admin') || gs.hasRole('admin');
+  data.isStaff = isStaff;
+
+  // ---- enrol the signed-in user as a patient (needs explicit consent) ----
+  if (input && input.action == 'enroll' && input.consent === true) {
+    var chk = new GlideRecord(P + 'patient'); chk.addQuery('user', gs.getUserID()); chk.query();
+    if (!chk.hasNext()) {
+      var np = new GlideRecord(P + 'patient');
+      np.initialize(); np.setValue('name', gs.getUserDisplayName());
+      np.setValue('user', gs.getUserID()); np.setValue('consent', true);
+      np.insert();
+    }
+  }
+
+  // ---- who are we showing? own record; staff may view any patient ----
+  var pat = new GlideRecord(P + 'patient');
+  var want = (input && input.patientId) || $sp.getParameter('patient');
+  if (isStaff && want) pat.addQuery('sys_id', want); else pat.addQuery('user', gs.getUserID());
+  pat.query();
+  if (!pat.next()) {
+    data.mode = isStaff ? 'pick' : 'enroll';
+    if (isStaff) {
+      data.patients = [];
+      var all = new GlideRecord(P + 'patient'); all.orderBy('name'); all.setLimit(50); all.query();
+      while (all.next()) data.patients.push({ id: all.getUniqueValue(), name: all.getValue('name') });
+    }
+    return;
+  }
+  data.mode = 'home';
+  data.patient = { id: pat.getUniqueValue(), name: pat.getValue('name'), viewingAs: isStaff && !!want };
+  data.first = (pat.getValue('name') || '').split(' ')[0];
+
+  // ---- step labels ----
+  var labels = {}, texts = {};
+  var sc = new GlideRecord(P + 'step_config'); sc.addActiveQuery(); sc.orderBy('order'); sc.query();
+  while (sc.next()) { labels[sc.getValue('state')] = sc.getValue('label'); texts[sc.getValue('state')] = sc.getValue('next_step_text'); }
+  data.steps = MAIN.map(function(s){ return { state: s, label: labels[s] || s.replace('_',' ') }; });
+
+  // ---- this patient's requests (active first, then newest) ----
+  var rq = new GlideRecord(P + 'request');
+  rq.addQuery('patient', pat.getUniqueValue());
+  rq.orderByDesc('active'); rq.orderByDesc('sys_created_on'); rq.setLimit(10); rq.query();
+  data.requests = [];
+  while (rq.next()) data.requests.push({ id: rq.getUniqueValue(), number: rq.getValue('number'), product: rq.getValue('product'), type: rq.getValue('type') });
+  if (!data.requests.length) return;
+
+  var sel = (input && input.requestId) || data.requests[0].id;
+  var r = new GlideRecord(P + 'request');
+  if (!r.get(sel) || r.getValue('patient') != pat.getUniqueValue()) { r.get(data.requests[0].id); }
+  data.selectedId = r.getUniqueValue();
+  var st = r.getValue('state'), prev = r.getValue('previous_state');
+  var base = st == 'needs_info' ? 'insurance_check' : st == 'delayed' ? (prev || 'prescribed') : st;
+  data.current = Math.max(0, MAIN.indexOf(base));
+  data.branch = (st == 'needs_info' || st == 'delayed') ? st : '';
+  data.request = {
+    number: r.getValue('number'), product: r.getValue('product'), type: r.getValue('type'), state: st,
+    stateLabel: labels[st] || st, blocker: r.getValue('blocker_text'),
+    nextStep: r.getValue('next_step_text') || texts[st] || '',
+    actionNeeded: r.getValue('patient_action_needed') == '1' || r.getValue('patient_action_needed') == 'true',
+    actionText: r.getValue('patient_action_text'), eta: r.getDisplayValue('eta'),
+    carrier: r.getValue('carrier'), tracking: r.getValue('tracking_number'), done: st == 'delivered'
+  };
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 08:40:15</sys_created_on>
+        <sys_id>834ff20183bc5f109ba48888beaad3c3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>QC Patient Home</sys_name>
+        <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+        <sys_update_name>sp_widget_834ff20183bc5f109ba48888beaad3c3</sys_update_name>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 08:43:19</sys_updated_on>
+        <template><![CDATA[<div class="qc">
+
+  <!-- First visit: set up a care profile -->
+  <div ng-if="c.data.mode=='enroll'" class="card">
+    <h1>Welcome to QuickCare</h1>
+    <p>Set up your care profile to follow your medicines, tests and deliveries in one place.</p>
+    <label class="chk"><input type="checkbox" ng-model="c.consent">
+      I agree to QuickCare storing my requests and messages so my care team can help me.</label>
+    <button class="btn pri" ng-disabled="!c.consent" ng-click="c.enroll()">Create my profile</button>
+  </div>
+
+  <!-- Care staff with no patient record: choose whom to view -->
+  <div ng-if="c.data.mode=='pick'" class="card">
+    <h1>Choose a patient</h1>
+    <p>You are signed in as care staff. Pick a patient to see their view.</p>
+    <button class="btn pick" ng-repeat="p in c.data.patients" ng-click="c.pickPatient(p.id)">{{p.name}}</button>
+  </div>
+
+  <!-- Patient home -->
+  <div ng-if="c.data.mode=='home'">
+    <div class="viewas" ng-if="c.data.patient.viewingAs">Viewing as {{c.data.patient.name}} (staff view)
+      <a href="?id=qc_home">change</a></div>
+    <h1>Hello {{c.data.first}}</h1>
+
+    <p ng-if="!c.data.requests.length" class="card">You have no requests yet. When your care team creates one, you will see it here.</p>
+
+    <div ng-if="c.data.requests.length">
+      <div class="tabs" ng-if="c.data.requests.length > 1" role="tablist">
+        <button ng-repeat="q in c.data.requests" role="tab" ng-class="{on: q.id==c.data.selectedId}"
+                ng-click="c.pickRequest(q.id)">{{q.product}}</button>
+      </div>
+      <p class="sub">{{c.data.request.product}} &middot; {{c.data.request.number}}</p>
+
+      <ol class="path" aria-label="Request progress">
+        <li ng-repeat="s in c.data.steps" ng-class="[c.status($index), (c.data.branch && $index==c.data.current) ? 'branch' : '']">
+          <span class="dot">{{$index < c.data.current || c.data.request.done ? '✓' : (c.data.branch && $index==c.data.current ? '!' : $index + 1)}}</span>
+          <span class="lbl">{{s.label}}</span>
+        </li>
+      </ol>
+
+      <div class="banner needs" ng-if="c.data.branch=='needs_info'" role="status">We need something from you to keep this moving.</div>
+      <div class="banner delay" ng-if="c.data.branch=='delayed'" role="status">This request is delayed. We will keep you updated.</div>
+
+      <section class="card"><h2>What's happening</h2>
+        <p>{{c.data.request.blocker || c.data.request.nextStep || 'Your request is moving along.'}}</p></section>
+      <section class="card" ng-class="c.data.request.actionNeeded ? 'warn' : 'ok'"><h2>Do I need to do anything?</h2>
+        <p ng-if="!c.data.request.actionNeeded"><b>Nothing needed right now.</b></p>
+        <p ng-if="c.data.request.actionNeeded">{{c.data.request.actionText || 'Please contact your care team.'}}</p></section>
+      <section class="card"><h2>{{c.data.request.done ? 'Delivered' : 'Expected delivery'}}</h2>
+        <p class="eta">{{c.data.request.done ? 'Completed' : (c.data.request.eta || 'We will confirm soon')}}</p>
+        <p ng-if="c.data.request.tracking">{{c.data.request.carrier}} {{c.data.request.tracking}}</p></section>
+    </div>
+
+    <nav class="bar">
+      <a ng-href="{{c.link('qc_report')}}" class="btn">Report a problem</a>
+      <a ng-href="{{c.link('qc_timeline')}}" class="btn">My timeline</a>
+      <a ng-href="{{c.link('qc_talk')}}" class="btn pri">Talk to someone</a>
+    </nav>
+  </div>
+  <p class="foot">Demo with synthetic data. No medical advice.</p>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

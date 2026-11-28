@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="99b5766399ef4e25ad9e03e13bb8ec6b" label="Interaction" name="x_snc_quickcare_interaction" type="collection">
+        <element label="Old value" max_length="255" name="old_value" type="string"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="true" label="Visible to patient" max_length="30" name="visible_to_patient" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" default="system" label="Channel" max_length="30" name="channel" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Text message" sequence="2" value="sms"/>
+                <element inactive_on_update="false" label="Portal" sequence="1" value="portal"/>
+                <element inactive_on_update="false" label="Email" sequence="3" value="email"/>
+                <element inactive_on_update="false" label="Phone" sequence="4" value="phone"/>
+                <element inactive_on_update="false" label="System" sequence="6" value="system"/>
+                <element inactive_on_update="false" label="Chat" sequence="5" value="chat"/>
+            </choice>
+        </element>
+        <element label="Icon" max_length="60" name="icon" type="string"/>
+        <element label="New value" max_length="255" name="new_value" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Request" max_length="32" name="request" reference="x_snc_quickcare_request" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Summary" max_length="4000" name="summary" type="multi_two_lines"/>
+        <element display="true" label="Title" max_length="150" name="title" type="string"/>
+        <element default="javascript:gs.nowDateTime();" label="Happened at" max_length="30" name="occurred_at" type="glide_date_time"/>
+        <element attributes="edge_encryption_enabled=true" default="note" label="Type" max_length="30" name="type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Call" sequence="3" value="call"/>
+                <element inactive_on_update="false" label="Clinic visit" sequence="710" value="appointment"/>
+                <element inactive_on_update="false" label="Status update" sequence="1" value="state_change"/>
+                <element inactive_on_update="false" label="Alert" sequence="6" value="alert"/>
+                <element inactive_on_update="false" label="Note" sequence="2" value="note"/>
+                <element inactive_on_update="false" label="Message" sequence="4" value="message"/>
+                <element inactive_on_update="false" label="Document" sequence="5" value="document"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Agent" max_length="32" name="agent" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Case" max_length="32" name="case" reference="x_snc_quickcare_case" type="reference"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Patient" max_length="32" name="patient" reference="x_snc_quickcare_patient" type="reference"/>
+        <index name="index">
+            <element name="agent"/>
+        </index>
+        <index name="index2">
+            <element name="case"/>
+        </index>
+        <index name="index3">
+            <element name="patient"/>
+        </index>
+        <index name="index4">
+            <element name="request"/>
+        </index>
+    </element>
+</database>

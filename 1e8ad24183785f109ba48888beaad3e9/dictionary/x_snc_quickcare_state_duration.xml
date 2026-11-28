@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="cac35f6ff6a84cd9941a00d8ce78c058" label="State Duration" name="x_snc_quickcare_state_duration" type="collection">
+        <element label="Notes" max_length="255" name="notes" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Average days" max_length="30" name="average_days" type="decimal"/>
+        <element attributes="edge_encryption_enabled=true" display="true" label="Request state" mandatory="true" max_length="30" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Approved" sequence="4" value="approved"/>
+                <element inactive_on_update="false" label="Delayed" sequence="7" value="delayed"/>
+                <element inactive_on_update="false" label="Delivered" sequence="6" value="delivered"/>
+                <element inactive_on_update="false" label="On its way" sequence="5" value="shipped"/>
+                <element inactive_on_update="false" label="Prescribed" sequence="1" value="prescribed"/>
+                <element inactive_on_update="false" label="We need something from you" sequence="3" value="needs_info"/>
+                <element inactive_on_update="false" label="Insurance check" sequence="2" value="insurance_check"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" default="true" label="Active" max_length="30" name="active" type="boolean"/>
+    </element>
+</database>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="4c2a6da4608343c4b2d472e0f5b201f1" sys_domain="global" table="x_snc_quickcare_case" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>cbc88a7ab43749c0b5d72e890c225430</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_snc_quickcare_case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">4c2a6da4608343c4b2d472e0f5b201f1</sys_ui_form>
+            <sys_ui_section caption="Case" display_value="Case" name="x_snc_quickcare_case" sys_domain="global" view="Default view">932396b0349e431f94249d8df4028489</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_snc_quickcare_case</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>4c2a6da4608343c4b2d472e0f5b201f1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_snc_quickcare_case</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+            <sys_update_name>sys_ui_form_sections_4c2a6da4608343c4b2d472e0f5b201f1</sys_update_name>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="c69bb7f60a83470e930cc9cd5ce3faab" label="Step Config" name="x_snc_quickcare_step_config" type="collection">
+        <element label="Icon" max_length="60" name="icon" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="true" label="Active" max_length="30" name="active" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" label="Default blocker text" max_length="1000" name="default_blocker_text" type="multi_two_lines"/>
+        <element display="true" label="Step label" mandatory="true" max_length="100" name="label" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Request state" mandatory="true" max_length="30" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Approved" sequence="4" value="approved"/>
+                <element inactive_on_update="false" label="We need something from you" sequence="3" value="needs_info"/>
+                <element inactive_on_update="false" label="Delayed" sequence="7" value="delayed"/>
+                <element inactive_on_update="false" label="On its way" sequence="5" value="shipped"/>
+                <element inactive_on_update="false" label="Delivered" sequence="6" value="delivered"/>
+                <element inactive_on_update="false" label="Insurance check" sequence="2" value="insurance_check"/>
+                <element inactive_on_update="false" label="Prescribed" sequence="1" value="prescribed"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Order" max_length="30" name="order" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="What happens next" max_length="1000" name="next_step_text" type="multi_two_lines"/>
+    </element>
+</database>

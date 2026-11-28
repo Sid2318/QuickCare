@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Request" section_id="f564671a43ec40279a44b812a9bb64b5" sys_domain="global" table="x_snc_quickcare_request" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>f071e9761aed46e1ba676a519f38ca14</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>1</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>7b98e9b4d70c4781bde65e730eae3a77</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>patient</element>
+            <position>2</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>eb25d21d5947441eb4b7f9bde3805de3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>type</element>
+            <position>3</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>d686808dc76d438b847b68dfcd29b1b9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>product</element>
+            <position>4</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>8f7ed864877b48a4b349270cd953abae</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>state</element>
+            <position>5</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>02fb7a803c884a9587f3f78e6d16213e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>previous_state</element>
+            <position>6</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>18ca1681b8d8469c853401661ee90e9d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>patient_action_needed</element>
+            <position>7</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>ce7b7c9f4f2a4542a95aa70689ed6130</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>8</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>7805d3672fbe40f5813ea625e123ca3d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>eta</element>
+            <position>9</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>50ea65b286be4389b8d92046ea9f09f2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>insurer</element>
+            <position>10</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>fd4171612ee94155b455c0b9713aecc4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>carrier</element>
+            <position>11</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>8433d5b0d0ab4a4a917515e5b4db21cf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>tracking_number</element>
+            <position>12</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>f3f9e641cdb943aabd409635a2b8416f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>assigned_to</element>
+            <position>13</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>e158344e5d9f4402abcdae9b1cff293a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>assignment_group</element>
+            <position>14</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>df075784c2d04538a1ddd198a7eb24ff</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>15</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>bae46c635d19425498d039abeba57344</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>blocker_text</element>
+            <position>16</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>ded5ae5a7b814e3e81e79844782bc2b5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>patient_action_text</element>
+            <position>17</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>b6536d738e4b46ab8a2e6e66ba00168a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>next_step_text</element>
+            <position>18</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>c607e3a3b87442e981b8cf44dc105a3b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>active</element>
+            <position>19</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>504cb4ce0aa54d84a80ab45d3602f1ed</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>state_changed_at</element>
+            <position>20</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:48:39</sys_created_on>
+            <sys_id>324053ddb81249c7ba8a0bb0111b4b23</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Request" display_value="Request" name="x_snc_quickcare_request" sys_domain="global" view="Default view">f564671a43ec40279a44b812a9bb64b5</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:48:39</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Request</caption>
+            <header>false</header>
+            <name>x_snc_quickcare_request</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f564671a43ec40279a44b812a9bb64b5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_snc_quickcare_request</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+            <sys_update_name>sys_ui_section_f564671a43ec40279a44b812a9bb64b5</sys_update_name>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

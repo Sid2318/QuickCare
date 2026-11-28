@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Consent" section_id="da6fd930bac947528a72fa20fa9ad92d" sys_domain="global" table="x_snc_quickcare_consent" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>2b62bf35f84546b990f64ecfac1c0df7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>patient</element>
+            <position>1</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>d488c7b7322443d0b77a2cf3cf830e70</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>consent_type</element>
+            <position>2</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>7281e36506174825bd3131925ec3c0dd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>captured_channel</element>
+            <position>3</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>0c89faf36c3047b4bb37f17043ace0b1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>4</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>42bded12c27c437b9da36cff76d4d517</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>granted</element>
+            <position>5</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>42a255b33e5f4f1589de299976e86ad3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>granted_on</element>
+            <position>6</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>55bdb07a663048e59837c1f422e06e9e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>revoked_on</element>
+            <position>7</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>8aa081f29bdc485faa741c20531f7d97</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>8</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>e6b6a3ed7552473ea297c03dc526fc23</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>notes</element>
+            <position>9</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_id>f96de1ee52bb4d1db9d4cc5dae59cf29</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Consent" display_value="Consent" name="x_snc_quickcare_consent" sys_domain="global" view="Default view">da6fd930bac947528a72fa20fa9ad92d</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Consent</caption>
+            <header>false</header>
+            <name>x_snc_quickcare_consent</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>da6fd930bac947528a72fa20fa9ad92d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_snc_quickcare_consent</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+            <sys_update_name>sys_ui_section_da6fd930bac947528a72fa20fa9ad92d</sys_update_name>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:50</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

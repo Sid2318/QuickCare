@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="aecd8f4583309f109ba48888beaad30d" label="Clinic visit" max_length="40" name="x_snc_quickcare_appointment" type="collection">
+        <element label="Appointment time" max_length="40" name="appointment_time" type="glide_date_time"/>
+        <element label="Language" max_length="10" name="language" type="string"/>
+        <element label="Reason" max_length="500" name="reason" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Clinic" max_length="32" name="clinic" reference="x_snc_quickcare_clinic" type="reference"/>
+        <element choice="1" label="State" max_length="40" name="state" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Cancelled" sequence="400" value="cancelled"/>
+                <element inactive_on_update="false" label="Confirmed" sequence="200" value="confirmed"/>
+                <element inactive_on_update="false" label="Requested" sequence="100" value="requested"/>
+                <element inactive_on_update="false" label="Completed" sequence="300" value="completed"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Patient" max_length="32" name="patient" reference="x_snc_quickcare_patient" type="reference"/>
+        <element choice="1" label="Visit type" max_length="40" name="visit_type" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Consultation" sequence="100" value="consultation"/>
+                <element inactive_on_update="false" label="Blood test" sequence="300" value="blood_test"/>
+                <element inactive_on_update="false" label="Something else" sequence="500" value="other"/>
+                <element inactive_on_update="false" label="Vaccination" sequence="400" value="vaccination"/>
+                <element inactive_on_update="false" label="Follow-up" sequence="200" value="follow_up"/>
+            </choice>
+        </element>
+        <element label="Number" max_length="40" name="number" type="string"/>
+        <index name="index">
+            <element name="clinic"/>
+        </index>
+        <index name="index2">
+            <element name="patient"/>
+        </index>
+    </element>
+</database>
