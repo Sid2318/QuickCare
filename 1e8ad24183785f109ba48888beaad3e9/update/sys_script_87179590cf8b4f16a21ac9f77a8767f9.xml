@@ -34,10 +34,10 @@
     var statusMap = {
         '1': "We've got your report. Someone will look at it shortly.",
         '2': 'An agent is looking into this now.',
-        '-5': 'We need something from you to carry on.',
-        '10': "We've passed this to our safety team, who will contact you.",
-        '3': 'This has been sorted. Tell us if anything is still wrong.',
-        '4': 'This is closed. You can report a new problem any time.'
+        '3': 'We need something from you to carry on.',
+        '4': "We've passed this to our safety team, who will contact you.",
+        '5': 'This has been sorted. Tell us if anything is still wrong.',
+        '6': 'This is closed. You can report a new problem any time.'
     };
 
     var state = '' + (current.getValue('state') || '');
@@ -79,7 +79,7 @@
         }
     }
 
-    if (stateChanged && state === '3' && !current.getValue('resolved_at')) {
+    if (stateChanged && state === '5' && !current.getValue('resolved_at')) {
         current.setValue('resolved_at', new GlideDateTime().getValue());
     }
 
