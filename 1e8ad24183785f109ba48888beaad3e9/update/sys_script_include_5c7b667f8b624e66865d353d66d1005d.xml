@@ -49,6 +49,21 @@ QuickCareAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         })
     },
 
+    ajaxTalkToSomeone: function () {
+        return JSON.stringify(new QuickCareActions().talkToSomeone(
+            this.getParameter('sysparm_patient'), this.getParameter('sysparm_request')))
+    },
+
+    ajaxAddNote: function () {
+        return JSON.stringify(new QuickCareActions().addNote(
+            this.getParameter('sysparm_case'), this.getParameter('sysparm_text'),
+            this.getParameter('sysparm_visible') === 'true'))
+    },
+
+    ajaxGenerateSummary: function () {
+        return JSON.stringify(new QuickCareActions().generateSummary(this.getParameter('sysparm_case')))
+    },
+
     type: 'QuickCareAjax',
 })
 ]]></script>
@@ -56,13 +71,13 @@ QuickCareAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         <sys_created_by>Xoche09</sys_created_by>
         <sys_created_on>2026-11-25 06:48:37</sys_created_on>
         <sys_id>5c7b667f8b624e66865d353d66d1005d</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>QuickCareAjax</sys_name>
         <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
         <sys_policy/>
         <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
         <sys_update_name>sys_script_include_5c7b667f8b624e66865d353d66d1005d</sys_update_name>
         <sys_updated_by>Xoche09</sys_updated_by>
-        <sys_updated_on>2026-11-25 06:48:37</sys_updated_on>
+        <sys_updated_on>2026-11-25 08:36:06</sys_updated_on>
     </sys_script_include>
 </record_update>

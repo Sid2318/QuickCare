@@ -75,12 +75,12 @@
         }
 
         if (!isPatientUser && (changed('comments') || changed('work_notes') || movedAwayFromNew)) {
-            current.setValue('first_response_at', gs.nowDateTime());
+            current.setValue('first_response_at', new GlideDateTime().getValue());
         }
     }
 
     if (stateChanged && state === '5' && !current.getValue('resolved_at')) {
-        current.setValue('resolved_at', gs.nowDateTime());
+        current.setValue('resolved_at', new GlideDateTime().getValue());
     }
 
     // Administrative routing / contact / logistics actions only.

@@ -43,7 +43,9 @@
     var requestId = current.getValue('request') || '';
     var caseId = current.getUniqueValue();
 
-    if (!previous) {
+    // current.operation() is authoritative. `previous` is populated even on
+    // insert in an after rule, so testing it would skip the reported entry.
+    if (current.operation() === 'insert') {
         var channel = channelMap['' + (current.getValue('input_method') || '')] || 'system';
         engine.addInteraction({
             patient: patientId,
@@ -58,7 +60,7 @@
         return;
     }
 
-    if (previous.getValue('state') === current.getValue('state')) {
+    if (!previous || previous.getValue('state') === current.getValue('state')) {
         return;
     }
 

@@ -76,7 +76,7 @@
     }
 
     current.setValue('previous_state', oldState);
-    current.setValue('state_changed_at', gs.nowDateTime());
+    current.setValue('state_changed_at', new GlideDateTime().getValue());
 
     var eta = engine.calcETA(current);
     if (eta) {

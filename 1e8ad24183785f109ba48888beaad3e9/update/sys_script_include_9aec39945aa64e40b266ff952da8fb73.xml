@@ -518,7 +518,7 @@ QuickCareUtil.prototype = {
                 gr.setValue('new_value', ('' + opts.new_value).substring(0, 255))
             }
 
-            gr.setValue('occurred_at', opts.occurred_at || gs.nowDateTime())
+            gr.setValue('occurred_at', opts.occurred_at || new GlideDateTime().getValue())
 
             var sysId = gr.insert()
             return sysId ? '' + sysId : null

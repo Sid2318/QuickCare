@@ -88,6 +88,41 @@ QuickCareActions.prototype = {
         return { ok: true };
     },
 
+    resetDemo: function () {
+        if (!gs.hasRole('x_snc_quickcare.ct_admin')) return { ok: false, error: 'admin only' };
+        var keep = ['Prescription received', 'Request moved to Insurance check', 'Call with Support (Anna)',
+                    'Insurer contacted', 'You asked about timing', 'Reminder sent'];
+        var demo = ['Maria K.', 'John P.', 'QA Tester'];
+        var ids = [];
+        var p = new GlideRecord('x_snc_quickcare_patient');
+        p.addQuery('name', 'IN', demo.join(','));
+        p.query();
+        while (p.next()) ids.push(p.getUniqueValue());
+        ['x_snc_quickcare_case', 'x_snc_quickcare_sms_outbox'].forEach(function (t) {
+            var g = new GlideRecord(t); g.addQuery('patient', 'IN', ids.join(',')); g.setWorkflow(false); g.deleteMultiple();
+        });
+        var maria = new GlideRecord('x_snc_quickcare_patient'); maria.get('name', 'Maria K.');
+        var it = new GlideRecord('x_snc_quickcare_interaction');
+        it.addQuery('patient', 'IN', ids.join(','));
+        it.addQuery('title', 'NOT IN', keep.join(','));
+        it.addQuery('patient', maria.getUniqueValue());
+        it.setWorkflow(false); it.deleteMultiple();
+        var qa = new GlideRecord('x_snc_quickcare_interaction');
+        qa.addQuery('patient.name', 'QA Tester'); qa.setWorkflow(false); qa.deleteMultiple();
+        var r = new GlideRecord('x_snc_quickcare_request');
+        r.addQuery('patient', maria.getUniqueValue());
+        r.query();
+        if (r.next()) {
+            r.setValue('state', 'insurance_check'); r.setValue('previous_state', '');
+            r.setValue('blocker_text', "Your insurer needs one more detail. You don't need to do anything right now.");
+            r.setValue('patient_action_needed', false); r.setValue('active', true);
+            r.setWorkflow(false); r.update();
+        }
+        var qr = new GlideRecord('x_snc_quickcare_request');
+        qr.addQuery('patient.name', 'QA Tester'); qr.setWorkflow(false); qr.deleteMultiple();
+        return { ok: true };
+    },
+
     type: 'QuickCareActions'
 };
 ]]></script>
@@ -95,13 +130,13 @@ QuickCareActions.prototype = {
         <sys_created_by>Xoche09</sys_created_by>
         <sys_created_on>2026-11-25 08:36:04</sys_created_on>
         <sys_id>615e728deb389f107932f56ccad0cdc0</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>QuickCareActions</sys_name>
         <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
         <sys_policy/>
         <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
         <sys_update_name>sys_script_include_615e728deb389f107932f56ccad0cdc0</sys_update_name>
         <sys_updated_by>Xoche09</sys_updated_by>
-        <sys_updated_on>2026-11-25 08:36:04</sys_updated_on>
+        <sys_updated_on>2026-11-25 08:40:07</sys_updated_on>
     </sys_script_include>
 </record_update>

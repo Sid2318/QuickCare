@@ -36,7 +36,9 @@
     var newLabel = engine._stepLabel(newState);
     var stepConfig = engine._loadStepConfig();
 
-    if (!previous) {
+    // current.operation() is authoritative. `previous` is populated even on
+    // insert in an after rule, so testing it would skip the created entry.
+    if (current.operation() === 'insert') {
         var typeLabel = current.getDisplayValue('type');
         var product = current.getValue('product') || '';
         var summary = 'We have set up your ' + (typeLabel ? ('' + typeLabel).toLowerCase() : 'request') + ' request';
@@ -58,8 +60,8 @@
         return;
     }
 
-    var oldState = '' + (previous.getValue('state') || '');
-    if (oldState === newState) {
+    var oldState = '' + ((previous && previous.getValue('state')) || '');
+    if (!oldState || oldState === newState) {
         return;
     }
 

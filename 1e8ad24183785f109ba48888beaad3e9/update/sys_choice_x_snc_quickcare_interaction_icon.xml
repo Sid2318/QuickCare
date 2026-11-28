@@ -116,5 +116,25 @@
             <sys_updated_on>2026-11-25 08:35:17</sys_updated_on>
             <value>alert</value>
         </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>icon</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Calendar</label>
+            <language>en</language>
+            <name>x_snc_quickcare_interaction</name>
+            <sequence>110</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 09:44:18</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>1dfd0bc983309f109ba48888beaad39b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 09:44:18</sys_updated_on>
+            <value>calendar</value>
+        </sys_choice>
     </sys_choice>
 </record_update>

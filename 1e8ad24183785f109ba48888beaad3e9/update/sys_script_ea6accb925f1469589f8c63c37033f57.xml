@@ -60,11 +60,11 @@
     if (stamp.get(current.getUniqueValue())) {
         var needsStamp = false;
         if (granted && !stamp.getValue('granted_on')) {
-            stamp.setValue('granted_on', gs.nowDateTime());
+            stamp.setValue('granted_on', new GlideDateTime().getValue());
             needsStamp = true;
         }
         if (!granted && !stamp.getValue('revoked_on')) {
-            stamp.setValue('revoked_on', gs.nowDateTime());
+            stamp.setValue('revoked_on', new GlideDateTime().getValue());
             needsStamp = true;
         }
         if (needsStamp) {

@@ -27,13 +27,13 @@
             <sequence>1</sequence>
             <synonyms/>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 06:32:46</sys_created_on>
+            <sys_created_on>2026-11-25 08:26:27</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>a82b8d0bc72b48fd8781fec015f4337d</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 06:32:46</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:26:27</sys_updated_on>
             <value>state_change</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -47,13 +47,13 @@
             <sequence>2</sequence>
             <synonyms/>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 06:32:46</sys_created_on>
+            <sys_created_on>2026-11-25 08:26:27</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>cfae1585607f40ba92e7249d0ec8f7e7</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 06:32:46</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:26:27</sys_updated_on>
             <value>note</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -67,13 +67,13 @@
             <sequence>3</sequence>
             <synonyms/>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 06:32:46</sys_created_on>
+            <sys_created_on>2026-11-25 08:26:27</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>559d0b36376546439ad6b6f867d53401</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 06:32:46</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:26:27</sys_updated_on>
             <value>call</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -87,13 +87,13 @@
             <sequence>4</sequence>
             <synonyms/>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 06:32:46</sys_created_on>
+            <sys_created_on>2026-11-25 08:26:27</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>f0df8f328be348c5bc6a7eee101d9bc7</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 06:32:46</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:26:27</sys_updated_on>
             <value>message</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -107,13 +107,13 @@
             <sequence>5</sequence>
             <synonyms/>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 06:32:46</sys_created_on>
+            <sys_created_on>2026-11-25 08:26:27</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>f95ff6bfa1c147a2a7bef29677343771</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 06:32:46</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:26:27</sys_updated_on>
             <value>document</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -127,14 +127,74 @@
             <sequence>6</sequence>
             <synonyms/>
             <sys_created_by>Xoche09</sys_created_by>
-            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_created_on>2026-11-25 08:26:27</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>bceffaa455984176bd2a3a3276bd07a9</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>Xoche09</sys_updated_by>
-            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <sys_updated_on>2026-11-25 08:26:27</sys_updated_on>
             <value>alert</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>System</label>
+            <language>en</language>
+            <name>x_snc_quickcare_interaction</name>
+            <sequence>700</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 08:35:00</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>921e364d837c5f109ba48888beaad307</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 08:35:00</sys_updated_on>
+            <value>system</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Chat</label>
+            <language>en</language>
+            <name>x_snc_quickcare_interaction</name>
+            <sequence>701</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 08:35:02</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>ae1e764deb389f107932f56ccad0cdac</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 08:35:02</sys_updated_on>
+            <value>chat</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Contact request</label>
+            <language>en</language>
+            <name>x_snc_quickcare_interaction</name>
+            <sequence>702</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 08:35:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c71e364d837c5f109ba48888beaad327</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 08:35:04</sys_updated_on>
+            <value>contact_request</value>
         </sys_choice>
     </sys_choice>
 </record_update>
