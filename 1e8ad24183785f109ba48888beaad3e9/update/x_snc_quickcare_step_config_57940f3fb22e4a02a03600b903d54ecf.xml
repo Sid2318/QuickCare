@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_quickcare_step_config">
+    <x_snc_quickcare_step_config action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <default_blocker_text>We're waiting for your insurer to reply.</default_blocker_text>
+        <icon>shield</icon>
+        <label>Insurance check</label>
+        <next_step_text>Your insurer is checking what they will cover. This usually takes about 2 days.</next_step_text>
+        <order>2</order>
+        <state>insurance_check</state>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 06:32:51</sys_created_on>
+        <sys_id>57940f3fb22e4a02a03600b903d54ecf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 06:32:51</sys_updated_on>
+    </x_snc_quickcare_step_config>
+</record_update>

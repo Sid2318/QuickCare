@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="getting_worse" label="Getting worse" language="en" table="x_snc_quickcare_case">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>getting_worse</element>
+            <help/>
+            <hint/>
+            <label>Getting worse</label>
+            <language>en</language>
+            <name>x_snc_quickcare_case</name>
+            <plural>Getting worses</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:26</sys_created_on>
+            <sys_id>45ee70a142404b329f8588ea32bdd217</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Getting worse</sys_name>
+            <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+            <sys_update_name>sys_documentation_x_snc_quickcare_case_getting_worse_en</sys_update_name>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:26</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

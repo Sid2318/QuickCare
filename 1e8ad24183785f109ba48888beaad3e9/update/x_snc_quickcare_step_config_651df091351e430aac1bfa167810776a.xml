@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_quickcare_step_config">
+    <x_snc_quickcare_step_config action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <default_blocker_text>Nothing is needed from you right now.</default_blocker_text>
+        <icon>home</icon>
+        <label>Delivered</label>
+        <next_step_text>Your order has arrived. Tell us if anything looks wrong or is missing.</next_step_text>
+        <order>6</order>
+        <state>delivered</state>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 06:32:51</sys_created_on>
+        <sys_id>651df091351e430aac1bfa167810776a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 06:32:51</sys_updated_on>
+    </x_snc_quickcare_step_config>
+</record_update>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="patient_action_text" label="What the patient needs to do" language="en" table="x_snc_quickcare_request">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>patient_action_text</element>
+            <help/>
+            <hint/>
+            <label>What the patient needs to do</label>
+            <language>en</language>
+            <name>x_snc_quickcare_request</name>
+            <plural>What the patient needs to dos</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:29</sys_created_on>
+            <sys_id>9ec1835d9a4944eb8ce9d93669a6d378</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>What the patient needs to do</sys_name>
+            <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+            <sys_update_name>sys_documentation_x_snc_quickcare_request_patient_action_text_en</sys_update_name>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:29</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

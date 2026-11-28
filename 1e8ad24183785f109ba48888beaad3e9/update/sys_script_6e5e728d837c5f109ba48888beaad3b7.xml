@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_quickcare_request</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_snc_quickcare_request">stateVALCHANGES^EQ<item endquery="false" field="state" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Request: Notify patient on state change</name>
+        <order>200</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+    var util = new QuickCareUtil();
+    var p = new GlideRecord('x_snc_quickcare_patient');
+    if (!p.get(current.getValue('patient'))) return;
+    var state = '' + current.getValue('state');
+    var cfg = util._loadStepConfig()[state] || {};
+    var detail = current.getValue('blocker_text') || cfg.default_blocker_text || cfg.next_step_text || '';
+    var first = ('' + p.getValue('name')).split(' ')[0];
+    var body = 'Hi ' + first + ', your request ' + current.getValue('number') + ' is now: ' + (cfg.label || state) + '. ' + detail;
+    if (state === 'needs_info') body += ' Please open QuickCare to see what we need from you.';
+    gs.eventQueue('x_snc_quickcare.request.state_changed', current, p.getValue('user'), state);
+
+    var consent = p.getValue('consent') === '1' || p.getValue('consent') === 'true';
+    var pref = '' + p.getValue('contact_preference');
+    if (consent && (pref === 'sms' || pref === 'email')) {
+        var o = new GlideRecord('x_snc_quickcare_sms_outbox');
+        o.initialize();
+        o.setValue('patient', p.getUniqueValue());
+        o.setValue('recipient', pref === 'sms' ? 'Mobile of ' + p.getValue('name') : 'Email of ' + p.getValue('name'));
+        o.setValue('channel', pref);
+        o.setValue('body', ('QuickCare: ' + body).substring(0, 950));
+        o.setValue('sent_at', new GlideDateTime().getValue());
+        o.setValue('request', current.getUniqueValue());
+        o.setValue('status', 'simulated');
+        o.insert();
+    }
+    if (state === 'delayed') {
+        var t = new GlideRecord('task');
+        t.initialize();
+        t.setValue('short_description', 'Check delayed request ' + current.getValue('number'));
+        t.setValue('description', 'The request has been marked Delayed. Review and update the patient.');
+        t.setValue('assignment_group', current.getValue('assignment_group') || new QuickCareActions()._group('CT Support Agents'));
+        t.insert();
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 08:36:07</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>6e5e728d837c5f109ba48888beaad3b7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Request: Notify patient on state change</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+        <sys_update_name>sys_script_6e5e728d837c5f109ba48888beaad3b7</sys_update_name>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 08:36:07</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=6e5e728d837c5f109ba48888beaad3b7"/>
+</record_update>

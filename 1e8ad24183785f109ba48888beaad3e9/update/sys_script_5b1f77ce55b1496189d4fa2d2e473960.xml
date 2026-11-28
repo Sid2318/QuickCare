@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_quickcare_request</collection>
+        <condition/>
+        <description>Blocks request state transitions that are not part of the QuickCare lifecycle, and on a valid move stamps previous_state, state_changed_at, a recalculated ETA and closes the request when it is delivered.</description>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_snc_quickcare_request">stateVALCHANGES<item endquery="false" field="state" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Request: Validate state change</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+    if (!previous) {
+        return;
+    }
+
+    var engine = new QuickCareUtil();
+    var oldState = '' + (previous.getValue('state') || '');
+    var newState = '' + (current.getValue('state') || '');
+
+    if (!oldState || oldState === newState) {
+        return;
+    }
+
+    var allowed = {
+        prescribed: ['insurance_check', 'delayed'],
+        insurance_check: ['needs_info', 'approved', 'delayed'],
+        needs_info: ['insurance_check', 'approved', 'delayed'],
+        approved: ['shipped', 'delayed'],
+        shipped: ['delivered', 'delayed'],
+        delivered: []
+    };
+
+    var permitted;
+    if (oldState === 'delayed') {
+        // Coming back from delayed: only to where it was before.
+        var resumeState = '' + (current.getValue('previous_state') || previous.getValue('previous_state') || '');
+        permitted = resumeState
+            ? [resumeState]
+            : ['prescribed', 'insurance_check', 'needs_info', 'approved', 'shipped'];
+    } else {
+        permitted = allowed[oldState] || [];
+    }
+
+    if (permitted.indexOf(newState) === -1) {
+        gs.addErrorMessage(
+            'This request cannot move from "' +
+                engine._stepLabel(oldState) +
+                '" to "' +
+                engine._stepLabel(newState) +
+                '". Please choose one of the steps allowed from "' +
+                engine._stepLabel(oldState) +
+                '".'
+        );
+        current.setAbortAction(true);
+        return;
+    }
+
+    current.setValue('previous_state', oldState);
+    current.setValue('state_changed_at', gs.nowDateTime());
+
+    var eta = engine.calcETA(current);
+    if (eta) {
+        current.setValue('eta', eta);
+    }
+
+    if (newState === 'delivered') {
+        current.setValue('active', false);
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 06:48:36</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>5b1f77ce55b1496189d4fa2d2e473960</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Request: Validate state change</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+        <sys_update_name>sys_script_5b1f77ce55b1496189d4fa2d2e473960</sys_update_name>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 06:48:36</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=5b1f77ce55b1496189d4fa2d2e473960"/>
+</record_update>

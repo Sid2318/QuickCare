@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="language" table="x_snc_quickcare_urgent_keyword" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>language</element>
+            <name>x_snc_quickcare_urgent_keyword</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_id>4e0a9cf434494e23aeccc9f1c574033c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>language</sys_name>
+            <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+            <sys_update_name>sys_choice_x_snc_quickcare_urgent_keyword_language</sys_update_name>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>language</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>English</label>
+            <language>en</language>
+            <name>x_snc_quickcare_urgent_keyword</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e61dc700e528463087e7cd8e9bd51a1d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>en</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>language</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Spanish</label>
+            <language>en</language>
+            <name>x_snc_quickcare_urgent_keyword</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f0c8783c77e84b789171826fdbf8eeba</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>es</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>language</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Polish</label>
+            <language>en</language>
+            <name>x_snc_quickcare_urgent_keyword</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>503d07ae116945dcb41dcf732ba989e0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>pl</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>language</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Ukrainian</label>
+            <language>en</language>
+            <name>x_snc_quickcare_urgent_keyword</name>
+            <sequence>4</sequence>
+            <synonyms/>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c292bd13b32746439765013ac27aa573</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:47</sys_updated_on>
+            <value>uk</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

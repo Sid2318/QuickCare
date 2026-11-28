@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_quickcare.QuickCareUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>QuickCare server-side engine. Calculates request ETAs, matches urgent routing keywords, builds a plain-language patient recap for agents, suggests administrative next actions, builds portal progress-tracker data and appends timeline interactions. Tracking, informing and routing only — it never produces medical advice, clinical assessment or triage guidance.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>QuickCareUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[/**
+ * QuickCareUtil — QuickCare server-side engine.
+ *
+ * Tracking, informing and routing only. Every string this file can emit is
+ * plain language and administrative. It must NEVER contain medical advice,
+ * clinical assessment, triage guidance or treatment suggestions.
+ *
+ * Server-only (clientCallable: false). The portal widgets reach this through
+ * the thin QuickCareAjax wrapper.
+ */
+var QuickCareUtil = Class.create()
+
+QuickCareUtil.prototype = {
+    initialize: function () {
+        // The order a request normally travels in. needs_info and delayed are
+        // overlays, not positions, so they are deliberately absent.
+        this._happyPath = ['prescribed', 'insurance_check', 'approved', 'shipped', 'delivered']
+        this._stepConfigCache = null
+    },
+
+    // ------------------------------------------------------------------
+    // internal helpers
+    // ------------------------------------------------------------------
+
+    /**
+     * Load active step_config rows keyed by state. Cached per instance.
+     */
+    _loadStepConfig: function () {
+        if (this._stepConfigCache) {
+            return this._stepConfigCache
+        }
+        var map = {}
+        var gr = new GlideRecord('x_snc_quickcare_step_config')
+        gr.addQuery('active', true)
+        gr.orderBy('order')
+        gr.query()
+        while (gr.next()) {
+            var state = '' + (gr.getValue('state') || '')
+            if (!state) {
+                continue
+            }
+            map[state] = {
+                state: state,
+                label: '' + (gr.getValue('label') || ''),
+                icon: '' + (gr.getValue('icon') || ''),
+                order: parseInt(gr.getValue('order'), 10) || 0,
+                next_step_text: '' + (gr.getValue('next_step_text') || ''),
+                default_blocker_text: '' + (gr.getValue('default_blocker_text') || ''),
+            }
+        }
+        this._stepConfigCache = map
+        return map
+    },
+
+    /**
+     * Step label for a request state, falling back to the raw state string.
+     */
+    _stepLabel: function (state) {
+        if (!state) {
+            return ''
+        }
+        var key = '' + state
+        var cfg = this._loadStepConfig()
+        if (cfg[key] && cfg[key].label) {
+            return cfg[key].label
+        }
+        return key
+    },
+
+    /**
+     * Accept either a GlideRecord or a sys_id string and return a GlideRecord
+     * (or null when it cannot be resolved).
+     */
+    _resolveRecord: function (table, value) {
+        if (!value) {
+            return null
+        }
+        if (typeof value.getValue === 'function') {
+            return value
+        }
+        var gr = new GlideRecord(table)
+        if (gr.get('' + value)) {
+            return gr
+        }
+        return null
+    },
+
+    _toBool: function (value) {
+        return value === true || value === 1 || value === '1' || value === 'true'
+    },
+
+    // ------------------------------------------------------------------
+    // 1. ETA
+    // ------------------------------------------------------------------
+
+    /**
+     * Expected-by date for a request.
+     *
+     * @param {GlideRecord|string} request request record or its sys_id
+     * @returns {string} 'yyyy-MM-dd', or '' when it cannot be computed
+     */
+    calcETA: function (request) {
+        var gr = this._resolveRecord('x_snc_quickcare_request', request)
+        if (!gr) {
+            return ''
+        }
+
+        var state = '' + (gr.getValue('state') || '')
+
+        // Delivered: nothing left to wait for.
+        if (state === 'delivered') {
+            return new GlideDateTime().getDate().getValue()
+        }
+
+        var durations = {}
+        var dgr = new GlideRecord('x_snc_quickcare_state_duration')
+        dgr.addQuery('active', true)
+        dgr.query()
+        while (dgr.next()) {
+            durations['' + dgr.getValue('state')] = parseFloat(dgr.getValue('average_days')) || 0
+        }
+
+        // needs_info and delayed are overlays: position by previous_state.
+        var effective = state
+        if (state === 'needs_info' || state === 'delayed') {
+            effective = '' + (gr.getValue('previous_state') || '')
+            if (!effective || this._happyPath.indexOf(effective) === -1) {
+                effective = 'insurance_check'
+            }
+        }
+
+        var idx = this._happyPath.indexOf(effective)
+        if (idx === -1) {
+            return ''
+        }
+
+        var days = 0
+        for (var i = idx; i < this._happyPath.length; i++) {
+            days += durations[this._happyPath[i]] || 0
+        }
+
+        var gdt = new GlideDateTime()
+        gdt.addSeconds(Math.round(days * 86400))
+        return gdt.getDate().getValue()
+    },
+
+    // ------------------------------------------------------------------
+    // 2. Urgent keyword match
+    // ------------------------------------------------------------------
+
+    /**
+     * Plain case-insensitive substring match against the active urgent
+     * keyword list. Used only to route a human faster — it is not a clinical
+     * assessment and produces no advice.
+     *
+     * @param {string} text free text to scan
+     * @returns {string[]} matched keywords as stored, de-duplicated
+     */
+    checkUrgent: function (text) {
+        var matched = []
+        if (!text) {
+            return matched
+        }
+        var haystack = ('' + text).toLowerCase()
+        if (!haystack) {
+            return matched
+        }
+
+        var seen = {}
+        var gr = new GlideRecord('x_snc_quickcare_urgent_keyword')
+        gr.addQuery('active', true)
+        gr.query()
+        while (gr.next()) {
+            var stored = '' + (gr.getValue('keyword') || '')
+            if (!stored) {
+                continue
+            }
+            var needle = stored.toLowerCase()
+            if (haystack.indexOf(needle) > -1 && !seen[needle]) {
+                seen[needle] = true
+                matched.push(stored)
+            }
+        }
+        return matched
+    },
+
+    // ------------------------------------------------------------------
+    // 3. Agent recap
+    // ------------------------------------------------------------------
+
+    /**
+     * Plain-text, plain-language recap of a patient for an agent.
+     * Status and logistics only — never clinical.
+     *
+     * @param {string} patientSysId
+     * @returns {string}
+     */
+    buildSummary: function (patientSysId) {
+        if (!patientSysId) {
+            return 'No patient record found.'
+        }
+        var p = new GlideRecord('x_snc_quickcare_patient')
+        if (!p.get('' + patientSysId)) {
+            return 'No patient record found.'
+        }
+        var patientId = p.getUniqueValue()
+        var lines = []
+
+        lines.push('Patient: ' + (p.getValue('name') || p.getValue('number') || ''))
+        if (p.getValue('language')) {
+            lines.push('Preferred language: ' + p.getDisplayValue('language'))
+        }
+        if (p.getValue('contact_preference')) {
+            lines.push('Contact preference: ' + p.getDisplayValue('contact_preference'))
+        }
+        if (p.getValue('accessibility_need')) {
+            lines.push('Accessibility need: ' + p.getDisplayValue('accessibility_need'))
+        }
+
+        // Open requests
+        var requestLines = []
+        var rgr = new GlideRecord('x_snc_quickcare_request')
+        rgr.addQuery('patient', patientId)
+        rgr.addQuery('active', true)
+        rgr.orderByDesc('sys_created_on')
+        rgr.query()
+        while (rgr.next()) {
+            var parts = []
+            parts.push('' + (rgr.getValue('number') || ''))
+            if (rgr.getValue('type')) {
+                parts.push(rgr.getDisplayValue('type'))
+            }
+            if (rgr.getValue('product')) {
+                parts.push('' + rgr.getValue('product'))
+            }
+            parts.push(this._stepLabel(rgr.getValue('state')))
+            if (rgr.getValue('eta')) {
+                parts.push('expected by ' + rgr.getDisplayValue('eta'))
+            }
+            requestLines.push('- ' + parts.join(' | '))
+        }
+        lines.push('')
+        lines.push('Open requests: ' + requestLines.length)
+        for (var i = 0; i < requestLines.length; i++) {
+            lines.push(requestLines[i])
+        }
+
+        // Open cases
+        var caseLines = []
+        var cgr = new GlideRecord('x_snc_quickcare_case')
+        cgr.addQuery('patient', patientId)
+        cgr.addQuery('state', 'NOT IN', '5,6')
+        cgr.orderByDesc('sys_created_on')
+        cgr.query()
+        while (cgr.next()) {
+            caseLines.push('- ' + (cgr.getValue('number') || '') + ' | ' + (cgr.getValue('short_description') || ''))
+        }
+        lines.push('')
+        lines.push('Open cases: ' + caseLines.length)
+        for (var c = 0; c < caseLines.length; c++) {
+            lines.push(caseLines[c])
+        }
+
+        // Three most recent timeline entries
+        var recent = []
+        var igr = new GlideRecord('x_snc_quickcare_interaction')
+        igr.addQuery('patient', patientId)
+        igr.orderByDesc('occurred_at')
+        igr.setLimit(3)
+        igr.query()
+        while (igr.next()) {
+            recent.push('- ' + igr.getDisplayValue('occurred_at') + ' - ' + (igr.getValue('title') || ''))
+        }
+        lines.push('')
+        lines.push('Most recent activity:')
+        if (recent.length === 0) {
+            lines.push('- Nothing recorded yet.')
+        }
+        for (var r = 0; r < recent.length; r++) {
+            lines.push(recent[r])
+        }
+
+        return lines.join('\n')
+    },
+
+    // ------------------------------------------------------------------
+    // 4. Suggested administrative actions
+    // ------------------------------------------------------------------
+
+    /**
+     * Short ADMINISTRATIVE next actions for the agent: routing, contact and
+     * logistics only. Never clinical guidance.
+     *
+     * @param {GlideRecord|string} caseGr case record or its sys_id
+     * @returns {string[]}
+     */
+    suggestActions: function (caseGr) {
+        var actions = []
+        var gr = this._resolveRecord('x_snc_quickcare_case', caseGr)
+        if (!gr) {
+            return actions
+        }
+
+        var add = function (text) {
+            if (text && actions.indexOf(text) === -1) {
+                actions.push(text)
+            }
+        }
+
+        if (this._toBool(gr.getValue('is_urgent'))) {
+            add('Call the patient now on their preferred contact channel')
+            add('Assign to the CT Safety Team')
+            add('Record the call on the timeline')
+        }
+
+        if (this._toBool(gr.getValue('getting_worse'))) {
+            add('Contact the patient to confirm current details')
+        }
+
+        var category = '' + (gr.getValue('category') || '')
+        if (category === 'delivery_problem') {
+            add('Check the tracking number with the carrier')
+            add('Confirm the delivery address with the patient')
+        } else if (category === 'insurance') {
+            add('Call the insurer to confirm cover')
+            add('Update the request with what the insurer said')
+        } else if (category === 'delay') {
+            add('Check the linked request state and give the patient a new date')
+        } else if (category === 'device_problem') {
+            add('Arrange a replacement item')
+            add('Ask the patient to keep the packaging')
+        } else if (category === 'side_effect') {
+            add('Pass the report to the safety team for review')
+            add('Confirm which item the report relates to')
+        } else {
+            add('Review the patient timeline and contact the patient')
+        }
+
+        if (!gr.getValue('assigned_to')) {
+            add('Assign an owner to this case')
+        }
+
+        return actions
+    },
+
+    // ------------------------------------------------------------------
+    // 5. Portal progress tracker
+    // ------------------------------------------------------------------
+
+    /**
+     * Data for the portal progress tracker.
+     *
+     * @param {string} requestSysId
+     * @returns {object} { found: false } when the sys_id does not resolve
+     */
+    getStepperData: function (requestSysId) {
+        var gr = this._resolveRecord('x_snc_quickcare_request', requestSysId)
+        if (!gr) {
+            return { found: false }
+        }
+
+        var cfg = this._loadStepConfig()
+        var state = '' + (gr.getValue('state') || '')
+        var isDelayed = state === 'delayed'
+
+        // delayed is an overlay: position the tracker by previous_state.
+        var effective = state
+        if (isDelayed) {
+            effective = '' + (gr.getValue('previous_state') || '')
+            if (!effective) {
+                effective = 'prescribed'
+            }
+        }
+
+        // Ordered, visible steps.
+        var keys = []
+        for (var k in cfg) {
+            if (Object.prototype.hasOwnProperty.call(cfg, k)) {
+                keys.push(k)
+            }
+        }
+        keys.sort(function (a, b) {
+            return cfg[a].order - cfg[b].order
+        })
+
+        var ordered = []
+        for (var i = 0; i < keys.length; i++) {
+            var row = cfg[keys[i]]
+            if (row.state === 'delayed') {
+                continue
+            }
+            if (row.state === 'needs_info' && state !== 'needs_info') {
+                continue
+            }
+            ordered.push(row)
+        }
+
+        var currentIdx = -1
+        for (var j = 0; j < ordered.length; j++) {
+            if (ordered[j].state === effective) {
+                currentIdx = j
+            }
+        }
+
+        var steps = []
+        for (var s = 0; s < ordered.length; s++) {
+            var status = 'upcoming'
+            if (currentIdx > -1) {
+                if (s < currentIdx) {
+                    status = 'done'
+                } else if (s === currentIdx) {
+                    status = 'current'
+                }
+            }
+            steps.push({
+                state: ordered[s].state,
+                label: ordered[s].label,
+                icon: ordered[s].icon,
+                order: ordered[s].order,
+                status: status,
+            })
+        }
+
+        var cfgRow = cfg[state] || cfg[effective] || {}
+
+        return {
+            found: true,
+            number: '' + (gr.getValue('number') || ''),
+            type: gr.getDisplayValue('type'),
+            product: '' + (gr.getValue('product') || ''),
+            state: state,
+            state_label: this._stepLabel(state),
+            blocker_text: '' + (gr.getValue('blocker_text') || cfgRow.default_blocker_text || ''),
+            next_step_text: '' + (gr.getValue('next_step_text') || cfgRow.next_step_text || ''),
+            patient_action_needed: this._toBool(gr.getValue('patient_action_needed')),
+            patient_action_text: '' + (gr.getValue('patient_action_text') || ''),
+            eta: '' + (gr.getValue('eta') || ''),
+            carrier: '' + (gr.getValue('carrier') || ''),
+            tracking_number: '' + (gr.getValue('tracking_number') || ''),
+            is_delayed: isDelayed,
+            steps: steps,
+        }
+    },
+
+    // ------------------------------------------------------------------
+    // 6. Timeline append
+    // ------------------------------------------------------------------
+
+    /**
+     * Insert one interaction (timeline) row.
+     *
+     * @param {object} opts patient, request, case, type, channel, title,
+     *   summary, visible_to_patient, icon, agent, old_value, new_value,
+     *   occurred_at. Only `title` is required.
+     * @returns {string|null} sys_id of the new row, or null on failure
+     */
+    addInteraction: function (opts) {
+        if (!opts || !opts.title) {
+            return null
+        }
+        try {
+            var gr = new GlideRecord('x_snc_quickcare_interaction')
+            gr.initialize()
+
+            if (opts.patient) {
+                gr.setValue('patient', opts.patient)
+            }
+            if (opts.request) {
+                gr.setValue('request', opts.request)
+            }
+            if (opts['case']) {
+                gr.setValue('case', opts['case'])
+            }
+
+            var type = opts.type || 'note'
+            var channel = opts.channel || 'system'
+            gr.setValue('type', type)
+            gr.setValue('channel', channel)
+
+            gr.setValue('title', ('' + opts.title).substring(0, 150))
+            if (opts.summary) {
+                gr.setValue('summary', '' + opts.summary)
+            }
+
+            var visible = true
+            if (opts.visible_to_patient !== undefined && opts.visible_to_patient !== null) {
+                visible = this._toBool(opts.visible_to_patient)
+            }
+            gr.setValue('visible_to_patient', visible)
+
+            if (opts.icon) {
+                gr.setValue('icon', opts.icon)
+            }
+
+            var agent = opts.agent
+            if (!agent && channel !== 'system') {
+                agent = gs.getUserID()
+            }
+            if (agent) {
+                gr.setValue('agent', agent)
+            }
+
+            if (opts.old_value) {
+                gr.setValue('old_value', ('' + opts.old_value).substring(0, 255))
+            }
+            if (opts.new_value) {
+                gr.setValue('new_value', ('' + opts.new_value).substring(0, 255))
+            }
+
+            gr.setValue('occurred_at', opts.occurred_at || gs.nowDateTime())
+
+            var sysId = gr.insert()
+            return sysId ? '' + sysId : null
+        } catch (e) {
+            gs.error('QuickCareUtil.addInteraction failed: ' + e)
+            return null
+        }
+    },
+
+    type: 'QuickCareUtil',
+}
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 06:48:37</sys_created_on>
+        <sys_id>9aec39945aa64e40b266ff952da8fb73</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>QuickCareUtil</sys_name>
+        <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+        <sys_update_name>sys_script_include_9aec39945aa64e40b266ff952da8fb73</sys_update_name>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 06:48:37</sys_updated_on>
+    </sys_script_include>
+</record_update>

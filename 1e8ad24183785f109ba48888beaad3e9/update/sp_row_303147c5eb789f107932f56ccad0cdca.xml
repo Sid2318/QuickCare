@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_row">
+    <sp_row action="INSERT_OR_UPDATE">
+        <aria_label/>
+        <class_name/>
+        <order>0</order>
+        <semantic_tag/>
+        <sp_column/>
+        <sp_container display_value="Messages we sent - Container 0">203147c5eb789f107932f56ccad0cd5a</sp_container>
+        <sys_class_name>sp_row</sys_class_name>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 08:48:34</sys_created_on>
+        <sys_id>303147c5eb789f107932f56ccad0cdca</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>0</sys_name>
+        <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+        <sys_update_name>sp_row_303147c5eb789f107932f56ccad0cdca</sys_update_name>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 08:48:34</sys_updated_on>
+    </sp_row>
+</record_update>

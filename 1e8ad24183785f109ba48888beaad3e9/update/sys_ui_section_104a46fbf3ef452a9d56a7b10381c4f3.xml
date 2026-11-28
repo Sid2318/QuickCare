@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Step Config" section_id="104a46fbf3ef452a9d56a7b10381c4f3" sys_domain="global" table="x_snc_quickcare_step_config" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>68d5bac08ded4a10b8d58cff695359c2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>state</element>
+            <position>1</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>d085f60fff3d49a4ac8f7a406284b29f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>label</element>
+            <position>2</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>a5b2aa0483844ec7a3c2ab10f13ce438</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>3</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>99b1efb438e14844bdef962aef91887e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>order</element>
+            <position>4</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>7f449907f4a9470180c7b1667fcb0c4b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>icon</element>
+            <position>5</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>3d89003258b248f8bd1f70492ea01076</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>active</element>
+            <position>6</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>97ffb60518d5471dba141bd1f89bd87e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>7</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>64d04364db9a43ff983b4c70a0f56f0e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>next_step_text</element>
+            <position>8</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>8c59d17a36b14bd998dca831252961fe</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>default_blocker_text</element>
+            <position>9</position>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_id>138ece9e08204d21865cb3c77f12712e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Step Config" display_value="Step Config" name="x_snc_quickcare_step_config" sys_domain="global" view="Default view">104a46fbf3ef452a9d56a7b10381c4f3</sys_ui_section>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Step Config</caption>
+            <header>false</header>
+            <name>x_snc_quickcare_step_config</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>Xoche09</sys_created_by>
+            <sys_created_on>2026-11-25 06:32:48</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>104a46fbf3ef452a9d56a7b10381c4f3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_snc_quickcare_step_config</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="QuickCare" source="x_snc_quickcare">1e8ad24183785f109ba48888beaad3e9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="QuickCare">1e8ad24183785f109ba48888beaad3e9</sys_scope>
+            <sys_update_name>sys_ui_section_104a46fbf3ef452a9d56a7b10381c4f3</sys_update_name>
+            <sys_updated_by>Xoche09</sys_updated_by>
+            <sys_updated_on>2026-11-25 06:32:48</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

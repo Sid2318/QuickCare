@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="x_snc_quickcare_state_duration">
+    <x_snc_quickcare_state_duration action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <average_days>0</average_days>
+        <notes/>
+        <state>delivered</state>
+        <sys_created_by>Xoche09</sys_created_by>
+        <sys_created_on>2026-11-25 06:32:51</sys_created_on>
+        <sys_id>0500346355f24d0c8234d193a95c6bf0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>Xoche09</sys_updated_by>
+        <sys_updated_on>2026-11-25 06:32:51</sys_updated_on>
+    </x_snc_quickcare_state_duration>
+</record_update>
